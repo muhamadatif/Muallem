@@ -7,12 +7,12 @@ export const teacherStep1Schema = z.object({
 
 export const teacherStep2Schema = z.object({
   subjects: z.string().min(1, "required"),
-  levels: z.string().min(1, "required"),
   educationStage: z.string().min(1, "required"),
 });
 
 export const teacherStep3Schema = z.object({
   city: z.string().min(1, "required"),
+  district: z.string().min(1, "required"),
   yearsExperience: z.string().optional(),
   availability: z.string().optional(),
 });

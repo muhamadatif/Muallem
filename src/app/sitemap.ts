@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://mudaris.com";
   return [
-    { url: base, lastModified: new Date("2026-01-01"), changeFrequency: "weekly", priority: 1 },
+    { url: SITE_URL, lastModified: new Date("2026-01-01"), changeFrequency: "weekly", priority: 1 },
   ];
 }

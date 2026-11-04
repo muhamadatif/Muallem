@@ -4,19 +4,47 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Providers } from "@/components/providers";
+import { SITE_EMAIL, SITE_NAME, SITE_NAME_AR, SITE_PHONE, SITE_URL } from "@/lib/site";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap", weight: ["300", "400", "500", "600", "700"] });
 
+const TITLE = `${SITE_NAME_AR} | ${SITE_NAME} — ربط المدارس بالمدرسين في مصر`;
+const DESCRIPTION =
+  "مُعلِّم بيربط المدارس الخاصة والكليات والحضانات وأولياء الأمور بمدرسين مؤهلين في كل محافظات مصر. التسجيل للمدرسين مجاني.";
+
 export const metadata: Metadata = {
-  title: "Mudaris — Connect Schools with Teachers in Egypt",
-  description: "Mudaris helps private schools, colleges and nurseries in Cairo & Giza find qualified teachers across all years. Teachers register free.",
-  metadataBase: new URL("https://mudaris.com"),
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ["مدرس خصوصي", "مدرسين للمدارس", "مدرس حضانة", "مدرس ابتدائي", "مدرس ثانوي", "مدرس كلية", "Muallem", "مُعلِّم"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ar_EG",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  alternateName: SITE_NAME_AR,
+  url: SITE_URL,
+  email: SITE_EMAIL,
+  telephone: SITE_PHONE,
+  areaServed: { "@type": "Country", name: "Egypt" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <body className="min-h-screen bg-background text-foreground antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <Providers>
           <Header />
           <main>{children}</main>

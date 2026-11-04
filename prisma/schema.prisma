@@ -13,9 +13,10 @@ model Teacher {
   phone             String
   email             String?
   subjects          String
-  levels            String
+  levels            String?
   educationStage    String
   city              String
+  district          String?
   yearsExperience   Int      @default(0)
   salaryMin         Int?
   salaryMax         Int?
@@ -23,13 +24,16 @@ model Teacher {
   availability      String   @default("Immediate")
   verified          Boolean  @default(false)
   createdAt         DateTime @default(now())
+  matches           Match[]
 }
 
 model School {
   id            String    @id @default(cuid())
   name          String
   type          String
+  applicantType String    @default("institution")
   city          String
+  district      String?
   contactPerson String?
   phone         String
   email         String?
@@ -43,7 +47,7 @@ model Vacancy {
   schoolId        String
   school          School   @relation(fields: [schoolId], references: [id])
   subject         String
-  level           String
+  level           String?
   educationStage  String
   location        String
   salaryMin       Int?
@@ -51,6 +55,19 @@ model Vacancy {
   requirements    String?
   status          String   @default("Open")
   createdAt       DateTime @default(now())
+  matches         Match[]
+}
+model Match {
+  id         String   @id @default(cuid())
+  teacherId  String
+  teacher    Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  vacancyId  String
+  vacancy    Vacancy  @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
+  score      Int      @default(0)
+  status     String   @default("Proposed")
+  createdAt  DateTime @default(now())
+
+  @@unique([teacherId, vacancyId])
 }
 
 model CollectedRecord {

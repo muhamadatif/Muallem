@@ -19,13 +19,13 @@ export default function HeroSection() {
         aria-hidden="true"
         animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -z-10 top-16 end-10 h-72 w-72 rounded-full bg-primary/20 blur-3xl"
+        className="absolute -z-10 top-16 end-10 h-72 w-72 rounded-full bg-primary/15 blur-2xl will-change-transform"
       />
       <motion.div
         aria-hidden="true"
         animate={{ x: [0, -30, 0], y: [0, 36, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -z-10 bottom-10 start-10 h-80 w-80 rounded-full bg-accent/20 blur-3xl"
+        className="absolute -z-10 bottom-10 start-10 h-80 w-80 rounded-full bg-accent/15 blur-2xl will-change-transform"
       />
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 lg:grid-cols-2">
         <motion.div initial="hidden" animate="show" variants={fadeUp}>

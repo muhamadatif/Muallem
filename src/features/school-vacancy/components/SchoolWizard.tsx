@@ -19,7 +19,7 @@ export default function SchoolWizard() {
 
   if (done) {
     return (
-      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="rounded-2xl bg-white p-8 text-center shadow-lg">
+      <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card rounded-2xl p-8 text-center">
         <SuccessCheck />
         <p className="text-lg font-semibold">{w.successSchool}</p>
       </motion.div>
@@ -30,7 +30,7 @@ export default function SchoolWizard() {
   const progress = ((step + 1) / STEPS.length) * 100;
 
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-lg shadow-primary/5 sm:p-8">
+    <div className="glass-card rounded-2xl p-6 sm:p-8">
       <div className="mb-6">
         <div className="mb-2 flex justify-between text-xs text-muted-foreground">
           <span>{w.step} {step + 1} {w.of} {STEPS.length}</span>

@@ -1,6 +1,6 @@
 "use client";
 import { useLang } from "@/lib/i18n";
-import SchoolWizard from "@/components/SchoolWizard";
+import SchoolWizard from "@/features/school-vacancy/components/SchoolWizard";
 import Link from "next/link";
 
 export default function NeedTeacherPage() {

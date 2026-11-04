@@ -25,15 +25,6 @@ export default function StepSubjects({ form }: Props) {
         />
         {errors.subjects && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
-      <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.levels} *</label>
-        <input
-          {...register("levels")}
-          placeholder={lang === "ar" ? "الصف التاسع، العاشر" : "Grade 9, 10"}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-        />
-        {errors.levels && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
-      </div>
       <div className="relative">
         <label className="mb-1 block text-sm font-medium text-foreground">{tr.stage} *</label>
         <select

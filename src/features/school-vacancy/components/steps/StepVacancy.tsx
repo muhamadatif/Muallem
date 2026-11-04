@@ -2,6 +2,7 @@
 
 import { UseFormReturn } from "react-hook-form";
 import { useLang } from "@/lib/i18n";
+import { subjectsAr, subjectsEn } from "@/lib/governorates";
 import { SchoolFormValues } from "../../schemas/school.schema";
 
 type Props = {
@@ -12,27 +13,26 @@ export default function StepVacancy({ form }: Props) {
   const { t, lang } = useLang();
   const tr = t.school;
   const stages = t.stages;
+  const subjects = lang === "ar" ? subjectsAr : subjectsEn;
   const { register, formState: { errors } } = form;
 
   return (
     <div className="space-y-4">
-      <div>
+      <div className="relative">
         <label className="mb-1 block text-sm font-medium text-foreground">{tr.subject} *</label>
-        <input
+        <select
           {...register("subject")}
-          placeholder={lang === "ar" ? "لغة إنجليزية" : "English"}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-        />
+          className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        >
+          <option value="">{lang === "ar" ? "اختر المادة" : "Choose subject"}</option>
+          {subjects.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        <svg className="pointer-events-none absolute end-3 top-[calc(50%+0.5rem)] h-4 w-4 -translate-y-1/2 text-muted-foreground" viewBox="0 0 20 20" fill="currentColor">
+          <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+        </svg>
         {errors.subject && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
-      </div>
-      <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.level} *</label>
-        <input
-          {...register("level")}
-          placeholder={lang === "ar" ? "الصف السابع" : "Grade 7"}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-        />
-        {errors.level && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div className="relative">
         <label className="mb-1 block text-sm font-medium text-foreground">{tr.stage} *</label>
@@ -54,10 +54,36 @@ export default function StepVacancy({ form }: Props) {
         <label className="mb-1 block text-sm font-medium text-foreground">{tr.location} *</label>
         <input
           {...register("location")}
-          placeholder={lang === "ar" ? "مدينة نصر" : "Nasr City"}
+          placeholder={lang === "ar" ? "العنوان بالتفصيل" : "Full address"}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.location && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
+      </div>
+      <div>
+        <label className="mb-1 block text-sm font-medium text-foreground">{tr.contactPerson}</label>
+        <input
+          {...register("contactPerson")}
+          placeholder={lang === "ar" ? "اسم الشخص المسؤول للتواصل" : "Contact person"}
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        />
+      </div>
+      <div>
+        <label className="mb-1 block text-sm font-medium text-foreground">{tr.phone} *</label>
+        <input
+          {...register("phone")}
+          placeholder="+20 1XX XXX XXXX"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        />
+        {errors.phone && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
+      </div>
+      <div>
+        <label className="mb-1 block text-sm font-medium text-foreground">{tr.email}</label>
+        <input
+          type="email"
+          {...register("email")}
+          placeholder="email@example.com"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        />
       </div>
     </div>
   );

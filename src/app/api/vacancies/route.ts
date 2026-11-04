@@ -14,7 +14,9 @@ export async function POST(req: Request) {
       data: {
         name: b.schoolName,
         type: b.schoolType || "Private School",
+        applicantType: b.applicantType || "institution",
         city: b.city,
+        district: b.district || null,
         contactPerson: b.contactPerson || null,
         phone: b.phone,
         email: b.email || null,
@@ -26,7 +28,7 @@ export async function POST(req: Request) {
     data: {
       schoolId: school.id,
       subject: b.subject,
-      level: b.level,
+      level: b.level || null,
       educationStage: b.educationStage,
       location: b.location,
       salaryMin: b.salaryMin ? parseInt(b.salaryMin) : null,

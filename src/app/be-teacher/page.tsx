@@ -1,6 +1,6 @@
 "use client";
 import { useLang } from "@/lib/i18n";
-import TeacherWizard from "@/components/TeacherWizard";
+import TeacherWizard from "@/features/teacher-registration/components/TeacherWizard";
 import Link from "next/link";
 
 export default function BeTeacherPage() {
@@ -18,4 +18,3 @@ export default function BeTeacherPage() {
     </div>
   );
 }
-
