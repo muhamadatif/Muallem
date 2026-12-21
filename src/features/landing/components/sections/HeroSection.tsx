@@ -41,7 +41,7 @@ export default function HeroSection() {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#need-teacher"
-              className="rounded-full bg-gradient-to-r from-primary to-primary-dark px-6 py-3 font-semibold text-white shadow-lg shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.97]"
+              className="rounded-full bg-primary-dark px-6 py-3 font-semibold text-white shadow-lg shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.97]"
             >
               {t.hero.cta1}
             </a>

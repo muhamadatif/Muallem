@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
+import { requireAdminApi } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { parseBody, statusPatchSchema, vacancySubmitSchema } from "@/lib/validation";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const unauthorized = requireAdminApi(req);
+  if (unauthorized) return unauthorized;
   const jobs = await prisma.vacancy.findMany({ include: { school: true }, orderBy: { createdAt: "desc" } });
   return NextResponse.json(jobs);
 }
 
 export async function POST(req: Request) {
-  const b = await req.json();
+  const { data: b, response } = await parseBody(req, vacancySubmitSchema);
+  if (response) return response;
   let school = await prisma.school.findFirst({ where: { phone: b.phone } });
   if (!school) {
     school = await prisma.school.create({
@@ -31,8 +36,8 @@ export async function POST(req: Request) {
       level: b.level || null,
       educationStage: b.educationStage,
       location: b.location,
-      salaryMin: b.salaryMin ? parseInt(b.salaryMin) : null,
-      salaryMax: b.salaryMax ? parseInt(b.salaryMax) : null,
+      salaryMin: b.salaryMin ? parseInt(String(b.salaryMin)) : null,
+      salaryMax: b.salaryMax ? parseInt(String(b.salaryMax)) : null,
       requirements: b.requirements || null,
       status: "Open",
     },
@@ -41,7 +46,10 @@ export async function POST(req: Request) {
 }
 
 export async function PATCH(req: Request) {
-  const b = await req.json();
+  const unauthorized = requireAdminApi(req);
+  if (unauthorized) return unauthorized;
+  const { data: b, response } = await parseBody(req, statusPatchSchema);
+  if (response) return response;
   const vacancy = await prisma.vacancy.update({ where: { id: b.id }, data: { status: b.status } });
   return NextResponse.json(vacancy);
 }

@@ -17,18 +17,18 @@ export default function StepSubjects({ form }: Props) {
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.subjects} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-subjects">{tr.subjects} *</label>
         <input
-          {...register("subjects")}
+          id="teacher-subjects" {...register("subjects")}
           placeholder={lang === "ar" ? "رياضيات، فيزياء" : "Math, Physics"}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.subjects && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.stage} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-educationStage">{tr.stage} *</label>
         <select
-          {...register("educationStage")}
+          id="teacher-educationStage" {...register("educationStage")}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{lang === "ar" ? "اختر المرحلة" : "Choose stage"}</option>

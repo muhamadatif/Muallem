@@ -29,9 +29,12 @@ export default function BeTeacherSection() {
           <p className="mt-3 text-muted-foreground">{t.beTeacher.subtitle}</p>
           <img
             src="/images/teacher.webp"
-            alt="Teacher in classroom"
-            className="mt-6 h-78 w-full rounded-2xl object-cover"
+            alt={t.beTeacher.imageAlt}
+            width={1200}
+            height={800}
             loading="lazy"
+            decoding="async"
+            className="mt-6 aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[420px]"
           />
         </motion.div>
         <div>

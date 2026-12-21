@@ -19,9 +19,9 @@ export default function StepVacancy({ form }: Props) {
   return (
     <div className="space-y-4">
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.subject} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-subject">{tr.subject} *</label>
         <select
-          {...register("subject")}
+          id="school-subject" {...register("subject")}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{lang === "ar" ? "اختر المادة" : "Choose subject"}</option>
@@ -35,9 +35,9 @@ export default function StepVacancy({ form }: Props) {
         {errors.subject && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.stage} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-educationStage">{tr.stage} *</label>
         <select
-          {...register("educationStage")}
+          id="school-educationStage" {...register("educationStage")}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{lang === "ar" ? "اختر المرحلة" : "Choose stage"}</option>
@@ -51,36 +51,36 @@ export default function StepVacancy({ form }: Props) {
         {errors.educationStage && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.location} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-location">{tr.location} *</label>
         <input
-          {...register("location")}
+          id="school-location" {...register("location")}
           placeholder={lang === "ar" ? "العنوان بالتفصيل" : "Full address"}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.location && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.contactPerson}</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-contactPerson">{tr.contactPerson}</label>
         <input
-          {...register("contactPerson")}
+          id="school-contactPerson" {...register("contactPerson")}
           placeholder={lang === "ar" ? "اسم الشخص المسؤول للتواصل" : "Contact person"}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.phone} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-phone">{tr.phone} *</label>
         <input
-          {...register("phone")}
+          id="school-phone" {...register("phone")}
           placeholder="+20 1XX XXX XXXX"
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.phone && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.email}</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-email">{tr.email}</label>
         <input
           type="email"
-          {...register("email")}
+          id="school-email" {...register("email")}
           placeholder="email@example.com"
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />

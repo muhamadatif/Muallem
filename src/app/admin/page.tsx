@@ -1,10 +1,11 @@
 import { cookies } from "next/headers";
+import { ADMIN_COOKIE, isAdminToken } from "@/lib/admin-auth";
 import Link from "next/link";
 import AdminLogin from "@/features/admin/components/AdminLogin";
 
 export default async function AdminPage() {
   const c = await cookies();
-  if (c.get("admin")?.value !== "1") return <AdminLogin />;
+  if (!isAdminToken(c.get(ADMIN_COOKIE)?.value)) return <AdminLogin />;
 
   const { prisma } = await import("@/lib/prisma");
   const [teachers, vacancies, schools, collected, pendingTeachers, pendingVacancies] = await Promise.all([

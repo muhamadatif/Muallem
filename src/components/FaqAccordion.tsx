@@ -34,7 +34,7 @@ export default function FaqAccordion({ items }: { items: string[][] }) {
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors duration-300 ${
                     isOpen
-                      ? "bg-primary text-white"
+                      ? "bg-primary-dark text-white"
                       : "bg-primary/10 text-primary"
                   }`}
                 >

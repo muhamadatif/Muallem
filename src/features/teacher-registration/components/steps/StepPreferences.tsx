@@ -17,19 +17,19 @@ export default function StepPreferences({ form }: Props) {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1 block text-sm font-medium text-foreground">{tr.salaryMin}</label>
+          <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-salaryMin">{tr.salaryMin}</label>
           <input
             type="number"
-            {...register("salaryMin")}
+            id="teacher-salaryMin" {...register("salaryMin")}
             placeholder="8000"
             className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-foreground">{tr.salaryMax}</label>
+          <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-salaryMax">{tr.salaryMax}</label>
           <input
             type="number"
-            {...register("salaryMax")}
+            id="teacher-salaryMax" {...register("salaryMax")}
             placeholder="12000"
             className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />

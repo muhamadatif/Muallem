@@ -21,12 +21,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ar_EG",
+    alternateLocale: ["en_US"],
     url: SITE_URL,
     siteName: SITE_NAME,
     title: TITLE,
     description: DESCRIPTION,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Muallem — Teachers for schools in Egypt" }],
   },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] },
 };
 
 const organizationJsonLd = {

@@ -72,7 +72,7 @@ export default function TeacherWizard() {
             {w.back}
           </button>
           <button type="submit" disabled={isSubmitting}
-            className="rounded-full bg-gradient-to-r from-primary to-primary-dark px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] disabled:opacity-60">
+            className="rounded-full bg-primary-dark px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] disabled:opacity-60">
             {isSubmitting ? w.submitting : step === STEPS.length - 1 ? w.submit : w.next}
           </button>
         </div>

@@ -16,18 +16,18 @@ export default function StepPersonal({ form }: Props) {
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.fullName} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-fullName">{tr.fullName} *</label>
         <input
-          {...register("fullName")}
+          id="teacher-fullName" {...register("fullName")}
           placeholder={lang === "ar" ? "أحمد حسن" : "Ahmed Hassan"}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.fullName && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.phone} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-phone">{tr.phone} *</label>
         <input
-          {...register("phone")}
+          id="teacher-phone" {...register("phone")}
           placeholder="+20 10X XXX XXXX"
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />

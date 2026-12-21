@@ -34,7 +34,6 @@ body {
   background-image:
     radial-gradient(900px 520px at 8% -8%, rgba(13, 148, 136, 0.16), transparent 60%),
     radial-gradient(760px 480px at 100% 0%, rgba(217, 119, 6, 0.08), transparent 60%);
-  background-attachment: fixed;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
@@ -66,12 +65,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 /* Performance: contain sections and hint GPU layers */
 section {
-  contain: layout style paint;
-}
-
-.glass, .glass-strong, .glass-card {
-  transform: translateZ(0);
-  will-change: transform;
+  contain: layout;
 }
 
 @media (prefers-reduced-motion: reduce) {

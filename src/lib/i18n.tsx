@@ -53,11 +53,13 @@ const translations = {
       title: "محتاج مدرس؟",
       subtitle:
         "لو مدرستك أو كليتك أو حضانتك محتاجة مدرس، اكتبلنا التفاصيل وإحنا هنرشّحلك أنسب الناس.",
+      imageAlt: "مبنى مدرسة",
     },
     beTeacher: {
       title: "مدرس وبتدوّر على شغل؟",
       subtitle:
         "سجّل بياناتك مجانًا، وهنرشّحك للمدارس اللي محتاجة مادتك في مدينتك.",
+      imageAlt: "مدرس في فصل دراسي",
     },
     faq: {
       title: "أسئلة بتتسأل كتير",
@@ -189,11 +191,13 @@ const translations = {
       title: "Need a teacher?",
       subtitle:
         "If your school, college or nursery is hiring, share the details and we'll recommend the right people.",
+      imageAlt: "School building",
     },
     beTeacher: {
       title: "Teacher looking for work?",
       subtitle:
         "Register for free and we'll recommend you to schools hiring for your subject in your city.",
+      imageAlt: "Teacher in classroom",
     },
     faq: {
       title: "Frequently asked questions",

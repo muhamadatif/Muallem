@@ -22,9 +22,9 @@ export default function StepLocation({ form }: Props) {
   return (
     <div className="space-y-4">
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.city} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-city">{tr.city} *</label>
         <select
-          {...register("city", { onChange: () => form.resetField("district") })}
+          id="teacher-city" {...register("city", { onChange: () => form.resetField("district") })}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{lang === "ar" ? "اختر المحافظة" : "Choose governorate"}</option>
@@ -38,9 +38,9 @@ export default function StepLocation({ form }: Props) {
         {errors.city && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.district} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-district">{tr.district} *</label>
         <select
-          {...register("district")}
+          id="teacher-district" {...register("district")}
           disabled={!governorate}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
         >
@@ -55,18 +55,18 @@ export default function StepLocation({ form }: Props) {
         {errors.district && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.yearsExperience}</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-yearsExperience">{tr.yearsExperience}</label>
         <input
           type="number"
-          {...register("yearsExperience")}
+          id="teacher-yearsExperience" {...register("yearsExperience")}
           placeholder="5"
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.availability}</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-availability">{tr.availability}</label>
         <select
-          {...register("availability")}
+          id="teacher-availability" {...register("availability")}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{lang === "ar" ? "اختر" : "Choose"}</option>

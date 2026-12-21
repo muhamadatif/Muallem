@@ -24,9 +24,9 @@ export default function StepSchoolInfo({ form }: Props) {
   return (
     <div className="space-y-4">
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.applicantType || "نوع الطلب"} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-applicantType">{tr.applicantType || "نوع الطلب"} *</label>
         <select
-          {...register("applicantType")}
+          id="school-applicantType" {...register("applicantType")}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="institution">{tr.applicantTypeInst || (lang === "ar" ? "مؤسسة تعليمية" : "Educational institution")}</option>
@@ -39,11 +39,11 @@ export default function StepSchoolInfo({ form }: Props) {
       </div>
 
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{isInstitution ? tr.schoolType : (lang === "ar" ? "الغرض" : "Request for")} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-schoolType">{isInstitution ? tr.schoolType : (lang === "ar" ? "الغرض" : "Request for")} *</label>
         {isInstitution ? (
           <>
             <select
-              {...register("schoolType")}
+              id="school-schoolType" {...register("schoolType")}
               className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             >
               <option value="">{lang === "ar" ? "اختر النوع" : "Choose type"}</option>
@@ -66,9 +66,9 @@ export default function StepSchoolInfo({ form }: Props) {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground">{isInstitution ? tr.institutionName : (tr.institutionNameInd || (lang === "ar" ? "اسم ولي الأمر" : "Parent's full name"))} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-schoolName">{isInstitution ? tr.institutionName : (tr.institutionNameInd || (lang === "ar" ? "اسم ولي الأمر" : "Parent's full name"))} *</label>
         <input
-          {...register("schoolName")}
+          id="school-schoolName" {...register("schoolName")}
           placeholder={isInstitution ? (lang === "ar" ? "مدرسة النور / كلية..." : "Al-Noor School / College...") : (lang === "ar" ? "الاسم بالكامل" : "Full name")}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
@@ -76,9 +76,9 @@ export default function StepSchoolInfo({ form }: Props) {
       </div>
 
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.city} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-city">{tr.city} *</label>
         <select
-          {...register("city", { onChange: () => form.resetField("district") })}
+          id="school-city" {...register("city", { onChange: () => form.resetField("district") })}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{lang === "ar" ? "اختر المحافظة" : "Choose governorate"}</option>
@@ -93,9 +93,9 @@ export default function StepSchoolInfo({ form }: Props) {
       </div>
 
       <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground">{tr.district} *</label>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="school-district">{tr.district} *</label>
         <select
-          {...register("district")}
+          id="school-district" {...register("district")}
           disabled={!governorate}
           className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-60"
         >
