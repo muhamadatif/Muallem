@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
+import { normalizeSubjectText, SUBJECT_KEYS } from "@/lib/subjects";
 
 const text = (max: number) => z.string().trim().max(max);
 const required = (max: number) => z.string().trim().min(1).max(max);
@@ -8,11 +9,17 @@ const money = z.union([z.string().regex(/^\d{0,9}$/), z.number().int().nonnegati
 const phone = z.string().trim().min(7).max(20).regex(/^[+\d\s()-]+$/);
 const email = z.union([z.string().trim().email().max(120), z.literal("")]).optional().nullable();
 
+const subjectKey = z.enum(SUBJECT_KEYS);
+const subjectsList = z.preprocess(
+  (value) => (typeof value === "string" ? normalizeSubjectText(value) : value),
+  z.array(subjectKey).min(1).max(SUBJECT_KEYS.length),
+);
+
 export const teacherSubmitSchema = z.object({
   fullName: required(120),
   phone,
   email,
-  subjects: required(300),
+  subjects: subjectsList,
   educationStage: required(50),
   city: required(100),
   district: optional(100),
@@ -31,7 +38,7 @@ export const vacancySubmitSchema = z.object({
   contactPerson: optional(120),
   phone,
   email,
-  subject: required(100),
+  subject: subjectsList,
   level: optional(50),
   educationStage: required(50),
   location: required(200),

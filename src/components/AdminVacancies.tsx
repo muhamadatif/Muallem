@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { formatSubjects } from "@/lib/subjects";
 
 type V = { id: string; subject: string; level: string; location: string; status: string; school: { name: string } };
 
@@ -30,7 +31,7 @@ export default function AdminVacancies() {
             {items.map((v) => (
               <tr key={v.id} className="border-t border-border/60">
                 <td className="px-3 py-2 font-medium">{v.school.name}</td>
-                <td className="px-3 py-2">{v.subject}</td>
+                <td className="px-3 py-2">{formatSubjects(v.subject, "en")}</td>
                 <td className="px-3 py-2">{v.level}</td>
                 <td className="px-3 py-2">{v.location}</td>
                 <td className="px-3 py-2">{v.status}</td>

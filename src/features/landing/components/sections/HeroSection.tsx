@@ -2,6 +2,7 @@
 
 import CountUp from "@/components/CountUp";
 import { useLang } from "@/lib/i18n";
+import { WEEKLY_MATCH_THRESHOLD } from "@/lib/site";
 import { motion } from "framer-motion";
 
 const fadeUp = {
@@ -9,8 +10,9 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
-export default function HeroSection() {
+export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number }) {
   const { t, lang } = useLang();
+  const showMatches = weeklyTeachers >= WEEKLY_MATCH_THRESHOLD;
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center">
@@ -86,12 +88,14 @@ export default function HeroSection() {
               loading="eager"
             />
           </motion.div>
-          <div className="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-lg">
-            <p className="text-xs text-muted-foreground">{t.hero.matched}</p>
-            <p className="text-2xl font-bold text-primary">
-              <CountUp to={12} /> {lang === "ar" ? "معلماً" : "teachers"}
-            </p>
-          </div>
+          {showMatches && (
+            <div className="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-lg">
+              <p className="text-xs text-muted-foreground">{t.hero.matched}</p>
+              <p className="text-2xl font-bold text-primary">
+                <CountUp to={weeklyTeachers} /> {lang === "ar" ? "معلماً" : "teachers"}
+              </p>
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

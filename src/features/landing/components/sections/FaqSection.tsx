@@ -54,7 +54,7 @@ export default function FaqSection() {
           </p>
           <a
             href="https://wa.me/201024988972"
-            className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
+            className="inline-flex min-h-11 items-center rounded-full bg-primary-dark px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-foreground"
           >
             {lang === "ar" ? "تواصل معنا" : "Contact us"}
           </a>

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import SchoolWizard from "@/features/school-vacancy/components/SchoolWizard";
 import { useLang } from "@/lib/i18n";
 import { motion } from "framer-motion";
@@ -12,7 +11,6 @@ const fadeUp = {
 
 export default function NeedTeacherSection() {
   const { t } = useLang();
-  const [imageReady, setImageReady] = useState(false);
 
   return (
     <section
@@ -29,18 +27,15 @@ export default function NeedTeacherSection() {
         >
           <h2 className="text-3xl font-bold">{t.needTeacher.title}</h2>
           <p className="mt-3 text-muted-foreground">{t.needTeacher.subtitle}</p>
-          <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted lg:aspect-auto lg:h-[420px]">
-            <img
-              src="/images/school-building.webp"
-              alt={t.needTeacher.imageAlt}
-              width={1200}
-              height={1800}
-              loading="lazy"
-              decoding="async"
-              onLoad={() => setImageReady(true)}
-              className={`h-full w-full object-cover transition-opacity duration-500 ${imageReady ? "opacity-100" : "opacity-0"}`}
-            />
-          </div>
+          <img
+            src="/images/school-building.webp"
+            alt={t.needTeacher.imageAlt}
+            width={1200}
+            height={1800}
+            loading="lazy"
+            decoding="async"
+            className="mt-6 aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[420px]"
+          />
         </motion.div>
         <div>
           <SchoolWizard />

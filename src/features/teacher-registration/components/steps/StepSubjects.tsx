@@ -1,7 +1,10 @@
 "use client";
 
-import { UseFormReturn } from "react-hook-form";
+import { Controller, UseFormReturn } from "react-hook-form";
+import Select from "@/components/ui/Select";
+import MultiSelect from "@/components/ui/MultiSelect";
 import { useLang } from "@/lib/i18n";
+import { subjectOptions } from "@/lib/subjects";
 import { TeacherFormValues } from "../../schemas/teacher.schema";
 
 type Props = {
@@ -12,33 +15,50 @@ export default function StepSubjects({ form }: Props) {
   const { t, lang } = useLang();
   const tr = t.teacher;
   const stages = t.stages;
-  const { register, formState: { errors } } = form;
+  const options = subjectOptions(lang);
+  const { control, formState: { errors } } = form;
 
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-subjects">{tr.subjects} *</label>
-        <input
-          id="teacher-subjects" {...register("subjects")}
-          placeholder={lang === "ar" ? "رياضيات، فيزياء" : "Math, Physics"}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="teacher-subjects">{tr.subjects} *</label>
+        <Controller
+          name="subjects"
+          control={control}
+          render={({ field }) => (
+            <MultiSelect
+              id="teacher-subjects"
+              value={field.value ?? []}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              options={options}
+              placeholder={lang === "ar" ? "اختر مادة أو أكثر" : "Select one or more subjects"}
+              searchPlaceholder={lang === "ar" ? "ابحث عن مادة..." : "Search subjects..."}
+              clearLabel={lang === "ar" ? "مسح" : "Clear"}
+              noResultsLabel={lang === "ar" ? "لا توجد نتائج" : "No matches"}
+              invalid={!!errors.subjects}
+            />
+          )}
         />
         {errors.subjects && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
-      <div className="relative">
-        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-educationStage">{tr.stage} *</label>
-        <select
-          id="teacher-educationStage" {...register("educationStage")}
-          className="w-full appearance-none rounded-2xl border border-border bg-white pe-10 ps-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-        >
-          <option value="">{lang === "ar" ? "اختر المرحلة" : "Choose stage"}</option>
-          {stages.map((o) => (
-            <option key={o} value={o}>{o}</option>
-          ))}
-        </select>
-        <svg className="pointer-events-none absolute end-3 top-[calc(50%+0.5rem)] h-4 w-4 -translate-y-1/2 text-muted-foreground" viewBox="0 0 20 20" fill="currentColor">
-          <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
-        </svg>
+      <div>
+        <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="teacher-educationStage">{tr.stage} *</label>
+        <Controller
+          name="educationStage"
+          control={control}
+          render={({ field }) => (
+            <Select
+              id="teacher-educationStage"
+              value={field.value ?? ""}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              options={stages.map((o) => ({ value: o, label: o }))}
+              placeholder={lang === "ar" ? "اختر المرحلة" : "Choose stage"}
+              invalid={!!errors.educationStage}
+            />
+          )}
+        />
         {errors.educationStage && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
     </div>

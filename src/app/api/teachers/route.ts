@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { encodeSubjects } from "@/lib/subjects";
 import { parseBody, teacherSubmitSchema, verifyPatchSchema } from "@/lib/validation";
 
 export async function GET(req: Request) {
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
       fullName: b.fullName,
       phone: b.phone,
       email: b.email || null,
-      subjects: b.subjects,
+      subjects: encodeSubjects(b.subjects),
       educationStage: b.educationStage,
       city: b.city,
       district: b.district || null,

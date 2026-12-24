@@ -9,9 +9,6 @@ export const governoratesEn = [
 export const schoolTypesAr = ["مدرسة خاصة", "كلية", "حضانة", "مدرسة حكومية", "أخرى"];
 export const schoolTypesEn = ["Private School", "College", "Nursery", "Public School", "Other"];
 
-export const subjectsAr = ["لغة عربية", "لغة إنجليزية", "لغة فرنسية", "رياضيات", "فيزياء", "كيمياء", "أحياء", "تاريخ", "جغرافيا", "تربية إسلامية", "حاسوب", "فن", "موسيقى", "تربية بدنية", "أخرى"];
-export const subjectsEn = ["Arabic", "English", "French", "Math", "Physics", "Chemistry", "Biology", "History", "Geography", "Islamic Studies", "Computer", "Art", "Music", "PE", "Other"];
-
 export type LocalizedOption = { value: string; label: string };
 type CityName = { ar: string; en: string };
 

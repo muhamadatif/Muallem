@@ -17,7 +17,7 @@ export const useTeacherRegistration = () => {
     defaultValues: {
       fullName: "",
       phone: "",
-      subjects: "",
+      subjects: [],
       educationStage: "",
       city: "",
       district: "",

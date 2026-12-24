@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { formatSubjects } from "@/lib/subjects";
 
 type T = { id: string; fullName: string; subjects: string; city: string; verified: boolean; phone: string; email?: string; yearsExperience: number };
 
@@ -30,7 +31,7 @@ export default function AdminTeachers() {
             {items.map((t) => (
               <tr key={t.id} className="border-t border-border/60">
                 <td className="px-3 py-2 font-medium">{t.fullName}</td>
-                <td className="px-3 py-2">{t.subjects}</td>
+                <td className="px-3 py-2">{formatSubjects(t.subjects, "en")}</td>
                 <td className="px-3 py-2">{t.city}</td>
                 <td className="px-3 py-2">{t.yearsExperience}</td>
                 <td className="px-3 py-2">{t.verified ? "Yes" : "No"}</td>

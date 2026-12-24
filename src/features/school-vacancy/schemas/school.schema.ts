@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SUBJECT_KEYS } from "@/lib/subjects";
 
 export const schoolStep1Schema = z.object({
   applicantType: z.string().min(1, "required"),
@@ -12,7 +13,7 @@ export const schoolStep1Schema = z.object({
 });
 
 export const schoolStep2Schema = z.object({
-  subject: z.string().min(1, "required"),
+  subject: z.array(z.enum(SUBJECT_KEYS)).min(1, "required"),
   educationStage: z.string().min(1, "required"),
   location: z.string().min(1, "required"),
 });

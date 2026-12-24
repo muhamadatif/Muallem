@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/lib/i18n";
@@ -67,16 +67,16 @@ export default function SchoolWizard() {
 
         <div className="mt-6 flex items-center justify-between gap-3">
           <button type="button" onClick={back} disabled={step === 0}
-            className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted disabled:opacity-40">
+            className="rounded-full border border-border px-5 min-h-11 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted disabled:opacity-40">
             {w.back}
           </button>
           <button type="submit" disabled={isSubmitting}
-            className="rounded-full bg-amber-700 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-accent/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] disabled:opacity-60">
+            className="rounded-full bg-amber-700 px-6 min-h-11 py-2.5 text-sm font-semibold text-white shadow-md shadow-accent/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] disabled:opacity-60">
             {isSubmitting ? w.submitting : step === STEPS.length - 1 ? w.submit : w.next}
           </button>
         </div>
       </form>
-      <p className="mt-4 text-center text-xs text-muted-foreground">{lang === "ar" ? "تحتاج مساعدة؟" : "Need help?"} <a href="https://wa.me/201024988972" className="text-primary hover:underline">WhatsApp</a></p>
+      <p className="mt-4 text-center text-xs text-muted-foreground">{lang === "ar" ? "تحتاج مساعدة؟" : "Need help?"} <a href="https://wa.me/201024988972" className="inline-flex min-h-11 items-center px-1 text-primary hover:underline">WhatsApp</a></p>
     </div>
   );
 }

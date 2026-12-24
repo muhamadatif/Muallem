@@ -23,7 +23,7 @@ export const useSchoolVacancy = () => {
       contactPerson: "",
       phone: "",
       email: "",
-      subject: "",
+      subject: [],
       educationStage: "",
       location: "",
       salaryMin: "",

@@ -1,12 +1,14 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import { useLang } from "@/lib/i18n";
 
 export default function Header() {
   const { lang, setLang, t } = useLang();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#top");
+
   useEffect(() => {
     const sections = ["#top", "#how", "#need-teacher", "#be-teacher", "#faq"];
     function onScroll() {
@@ -24,51 +26,123 @@ export default function Header() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const links = [
     { href: "#how", label: t.nav.how },
     { href: "#need-teacher", label: t.nav.needTeacher },
     { href: "#be-teacher", label: t.nav.beTeacher },
     { href: "#faq", label: t.nav.faq },
   ];
+
+  const toggleLang = () => {
+    const y = window.scrollY;
+    setLang(lang === "ar" ? "en" : "ar");
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
+  };
+
+  const goTo = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setOpen(false);
+    // Wait for the menu to unmount so the layout is stable before scrolling.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(href);
+        if (!el) return;
+        const bar = document.querySelector("header > div");
+        const offset = (bar?.getBoundingClientRect().height || 68) + 16;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.history.replaceState(null, "", href);
+        window.scrollTo({ top, behavior: "smooth" });
+      });
+    });
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/40 bg-white/80 backdrop-blur-md md:bg-white/60 md:backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="#top" className="flex items-center gap-2 text-xl font-bold text-primary">
+        <a href="#top" className="flex min-h-11 items-center gap-2 text-xl font-bold text-primary">
           <Image src={lang === "ar" ? "/logo-ar.svg" : "/logo.svg"} alt="" width={32} height={32} className="h-8 w-8" />
           {t.siteName}
         </a>
+
         <nav className="hidden items-center gap-6 text-sm md:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className={`rounded-full px-3 py-1.5 transition ${active === l.href ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:text-primary"}`}>{l.label}</a>
+            <a key={l.href} href={l.href} onClick={(e) => goTo(e, l.href)} className={`rounded-full px-3 py-1.5 transition ${active === l.href ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:text-primary"}`}>
+              {l.label}
+            </a>
           ))}
           <button
-            onClick={() => {
-              const y = window.scrollY;
-              setLang(lang === "ar" ? "en" : "ar");
-              requestAnimationFrame(() => window.scrollTo(0, y));
-            }}
+            onClick={toggleLang}
             className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-muted"
           >
             {t.nav.toggle}
           </button>
-          <a href="#need-teacher" className="rounded-full bg-primary-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-foreground">
+          <a href="#need-teacher" onClick={(e) => goTo(e, "#need-teacher")} className="rounded-full bg-primary-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-foreground">
             {lang === "ar" ? "ابدأ" : "Start"}
           </a>
         </nav>
+
         <div className="flex items-center gap-2 md:hidden">
-          <button onClick={() => { const y = window.scrollY; setLang(lang === "ar" ? "en" : "ar"); requestAnimationFrame(() => window.scrollTo(0, y)); }} className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold">{t.nav.toggle}</button>
-          <button onClick={() => setOpen(!open)} className="rounded p-2 text-primary" aria-label={lang === "ar" ? "القائمة" : "Menu"} aria-expanded={open} aria-controls="mobile-menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={open ? "M6 6l12 12M6 18L18 6" : "M4 6h16M4 12h16M4 18h16"} /></svg>
+          <button
+            onClick={toggleLang}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3 text-xs font-semibold"
+          >
+            {t.nav.toggle}
+          </button>
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-primary transition hover:bg-primary/10"
+            aria-label={open ? (lang === "ar" ? "إغلاق القائمة" : "Close menu") : (lang === "ar" ? "القائمة" : "Menu")}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <AnimatePresence initial={false} mode="wait">
+                <motion.path
+                  key={open ? "close" : "open"}
+                  initial={{ opacity: 0, rotate: -45 }}
+                  animate={{ opacity: 1, rotate: 0 }}
+                  exit={{ opacity: 0, rotate: 45 }}
+                  transition={{ duration: 0.15 }}
+                  d={open ? "M6 6l12 12M6 18L18 6" : "M4 7h16M4 12h16M4 17h10"}
+                />
+              </AnimatePresence>
+            </svg>
           </button>
         </div>
       </div>
+
       {open && (
-        <div id="mobile-menu" className="border-t border-border/60 bg-white md:hidden">
-          <div className="flex flex-col px-4 py-3 gap-3 text-sm">
+        <div id="mobile-menu" className="menu-dropdown overflow-hidden md:hidden">
+          <nav aria-label={lang === "ar" ? "القائمة" : "Menu"} className="mx-3 mb-3 rounded-3xl border border-white/70 bg-white/95 p-2 shadow-xl shadow-primary/10 ring-1 ring-primary/5 backdrop-blur-xl">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-muted-foreground hover:text-primary">{l.label}</a>
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={(e) => goTo(e, l.href)}
+                className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-sm transition ${active === l.href ? "bg-primary/10 font-semibold text-primary-dark" : "text-foreground hover:bg-muted"}`}
+              >
+                {l.label}
+                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full bg-primary transition ${active === l.href ? "opacity-100" : "opacity-0"}`} />
+              </a>
             ))}
-          </div>
+            <a
+              href="#need-teacher"
+              onClick={(e) => goTo(e, "#need-teacher")}
+              className="mt-2 flex min-h-12 items-center justify-center rounded-2xl bg-primary-dark text-sm font-semibold text-white transition hover:bg-foreground"
+            >
+              {lang === "ar" ? "ابدأ الآن" : "Get started"}
+            </a>
+          </nav>
         </div>
       )}
     </header>

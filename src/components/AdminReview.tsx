@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { formatSubjects } from "@/lib/subjects";
 
 type Rec = { id: string; source: string; kind: string; name: string; subject?: string; city?: string; phone?: string; email?: string; status: string; scrapedAt: string };
 
@@ -38,7 +39,7 @@ export default function AdminReview() {
                 <td className="px-3 py-2">{r.source}</td>
                 <td className="px-3 py-2">{r.kind}</td>
                 <td className="px-3 py-2">{r.name}</td>
-                <td className="px-3 py-2">{r.subject || "—"}</td>
+                <td className="px-3 py-2">{r.subject ? formatSubjects(r.subject, "en") : "—"}</td>
                 <td className="px-3 py-2">{r.city || "—"}</td>
                 <td className="px-3 py-2">{r.status}</td>
                 <td className="px-3 py-2">
