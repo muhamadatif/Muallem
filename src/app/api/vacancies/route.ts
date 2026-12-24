@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import { encodeSubjects } from "@/lib/subjects";
+import { encodeStages } from "@/lib/stages";
 import { parseBody, statusPatchSchema, vacancySubmitSchema } from "@/lib/validation";
 
 export async function GET(req: Request) {
@@ -33,9 +34,9 @@ export async function POST(req: Request) {
   const vacancy = await prisma.vacancy.create({
     data: {
       schoolId: school.id,
-      subject: encodeSubjects(b.subject),
+      subject: encodeSubjects(b.subject, b.subject.includes("other") ? b.subjectOther : null),
       level: b.level || null,
-      educationStage: b.educationStage,
+      educationStage: encodeStages(b.educationStage),
       location: b.location,
       salaryMin: b.salaryMin ? parseInt(String(b.salaryMin)) : null,
       salaryMax: b.salaryMax ? parseInt(String(b.salaryMax)) : null,

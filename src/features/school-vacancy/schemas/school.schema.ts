@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SUBJECT_KEYS } from "@/lib/subjects";
+import { REQUEST_STAGE_KEYS } from "@/lib/stages";
 
 export const schoolStep1Schema = z.object({
   applicantType: z.string().min(1, "required"),
@@ -14,7 +15,8 @@ export const schoolStep1Schema = z.object({
 
 export const schoolStep2Schema = z.object({
   subject: z.array(z.enum(SUBJECT_KEYS)).min(1, "required"),
-  educationStage: z.string().min(1, "required"),
+  subjectOther: z.string().optional(),
+  educationStage: z.array(z.enum(REQUEST_STAGE_KEYS)).min(1, "required"),
   location: z.string().min(1, "required"),
 });
 
@@ -27,12 +29,19 @@ export const schoolStep3Schema = z.object({
 
 export const schoolSchema = schoolStep1Schema
   .merge(schoolStep2Schema)
-  .merge(schoolStep3Schema);
+  .merge(schoolStep3Schema)
+  .superRefine((value, ctx) => {
+    if (value.subject.includes("other") && !value.subjectOther?.trim()) {
+      ctx.addIssue({ code: "custom", message: "required", path: ["subjectOther"], input: value.subjectOther });
+    }
+  });
 
-export type SchoolFormValues = z.infer<typeof schoolSchema>;
+export type SchoolFormValues = z.infer<typeof schoolStep1Schema> &
+  z.infer<typeof schoolStep2Schema> &
+  z.infer<typeof schoolStep3Schema>;
 
 export const SCHOOL_STEP_KEYS = [
   ["applicantType", "schoolName", "schoolType", "city", "district"] as (keyof SchoolFormValues)[],
-  ["subject", "educationStage", "location"] as (keyof SchoolFormValues)[],
+  ["subject", "subjectOther", "educationStage", "location"] as (keyof SchoolFormValues)[],
   ["salaryMin", "salaryMax", "requirements", "notes"] as (keyof SchoolFormValues)[],
 ] as const;

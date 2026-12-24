@@ -77,6 +77,26 @@ export const SUBJECTS: SubjectOption[] = [
   { key: "international-curriculum", ar: "المناهج الدولية (IGCSE / IB)", en: "International Curriculum (IGCSE / IB)", aliases: ["IGCSE", "IB", "دولية"] },
   { key: "sat", ar: "التحضير لـ SAT", en: "SAT Preparation", aliases: ["SAT"] },
   { key: "ielts-toefl", ar: "التحضير لـ IELTS / TOEFL", en: "IELTS / TOEFL Preparation", aliases: ["IELTS", "TOEFL"] },
+  {
+    key: "classroom-teacher",
+    ar: "مدرس فصل",
+    en: "Classroom Teacher",
+    aliases: ["مدرس الفصل", "مدرس فصل ابتدائي", "معلم فصل", "class teacher", "homeroom teacher", "Homeroom"],
+  },
+  { key: "multimedia", ar: "الوسائط المتعددة", en: "Multimedia", aliases: ["وسائط متعددة", "ميديا", "Media"] },
+  {
+    key: "design-manufacturing",
+    ar: "التصميم والتصنيع",
+    en: "Design & Manufacturing",
+    aliases: ["تصميم", "تصنيع", "تصميم وتصنيع", "Design", "Manufacturing"],
+  },
+  {
+    key: "business-studies",
+    ar: "إدارة الأعمال",
+    en: "Business Studies",
+    aliases: ["دراسات الأعمال", "بيزنس", "أعمال", "Business", "Business Administration"],
+  },
+  { key: "other", ar: "أخرى (حدّد)", en: "Other (specify)", aliases: ["أخرى", "Other"] },
 ];
 
 export const SUBJECT_KEYS = SUBJECTS.map((s) => s.key);
@@ -103,7 +123,10 @@ export function normalizeText(value: string): string {
 
 export const isValidSubjectKey = (key: string): boolean => byKey.has(key);
 
+export const CUSTOM_SUBJECT_PREFIX = "custom:";
+
 export const subjectLabel = (key: string, lang: Lang = "ar"): string => {
+  if (key.startsWith(CUSTOM_SUBJECT_PREFIX)) return key.slice(CUSTOM_SUBJECT_PREFIX.length);
   const found = byKey.get(key);
   return found ? (lang === "ar" ? found.ar : found.en) : key;
 };
@@ -127,19 +150,28 @@ export const normalizeSubjectText = (raw: string): string[] => {
 
 const DELIMITER = "|";
 
-/** Store canonical keys with delimiters so Prisma `contains("|key|")` never matches partial keys. */
-export const encodeSubjects = (keys: string[]): string => {
+/**
+ * Store canonical keys with delimiters so Prisma `contains("|key|")` never matches partial keys.
+ * When "other" is chosen, the typed role is stored as a `custom:` token in place of the key.
+ */
+export const encodeSubjects = (keys: string[], customLabel?: string | null): string => {
   const unique = [...new Set(keys.filter(isValidSubjectKey))].sort(
     (a, b) => SUBJECT_KEYS.indexOf(a) - SUBJECT_KEYS.indexOf(b),
   );
-  return unique.length ? `${DELIMITER}${unique.join(DELIMITER)}${DELIMITER}` : "";
+  const custom = customLabel?.replace(/[|]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  const tokens = unique.filter((key) => !(custom && key === "other"));
+  if (custom) tokens.push(`${CUSTOM_SUBJECT_PREFIX}${custom}`);
+  return tokens.length ? `${DELIMITER}${tokens.join(DELIMITER)}${DELIMITER}` : "";
 };
+
+const isSubjectToken = (token: string) =>
+  isValidSubjectKey(token) || token.startsWith(CUSTOM_SUBJECT_PREFIX);
 
 /** Decode stored canonical tokens, falling back to legacy free-text normalization for old rows. */
 export const decodeSubjects = (raw?: string | null): string[] => {
   if (!raw) return [];
   const tokens = raw.split(DELIMITER).filter(Boolean);
-  if (tokens.length && tokens.every(isValidSubjectKey)) return [...new Set(tokens)];
+  if (tokens.length && tokens.every(isSubjectToken)) return [...new Set(tokens)];
   return normalizeSubjectText(raw);
 };
 

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
 import { normalizeSubjectText, SUBJECT_KEYS } from "@/lib/subjects";
+import { REQUEST_STAGE_KEYS } from "@/lib/stages";
 
 const text = (max: number) => z.string().trim().max(max);
 const required = (max: number) => z.string().trim().min(1).max(max);
@@ -29,23 +30,30 @@ export const teacherSubmitSchema = z.object({
   availability: optional(50),
 });
 
-export const vacancySubmitSchema = z.object({
-  applicantType: z.enum(["institution", "individual"]).optional().nullable(),
-  schoolName: required(150),
-  schoolType: optional(60),
-  city: required(100),
-  district: required(100),
-  contactPerson: optional(120),
-  phone,
-  email,
-  subject: subjectsList,
-  level: optional(50),
-  educationStage: required(50),
-  location: required(200),
-  salaryMin: money,
-  salaryMax: money,
-  requirements: optional(1000),
-});
+export const vacancySubmitSchema = z
+  .object({
+    applicantType: z.enum(["institution", "individual"]).optional().nullable(),
+    schoolName: required(150),
+    schoolType: optional(60),
+    city: required(100),
+    district: required(100),
+    contactPerson: optional(120),
+    phone,
+    email,
+    subject: subjectsList,
+    subjectOther: text(60).optional().nullable(),
+    level: optional(50),
+    educationStage: z.array(z.enum(REQUEST_STAGE_KEYS)).min(1).max(REQUEST_STAGE_KEYS.length),
+    location: required(200),
+    salaryMin: money,
+    salaryMax: money,
+    requirements: optional(1000),
+  })
+  .superRefine((value, ctx) => {
+    if (value.subject.includes("other") && !value.subjectOther) {
+      ctx.addIssue({ code: "custom", message: "required", path: ["subjectOther"], input: value.subjectOther });
+    }
+  });
 
 export const statusPatchSchema = z.object({
   id: required(64),

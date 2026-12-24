@@ -105,7 +105,8 @@ export default function MultiSelect({
     const spaceBelow = window.innerHeight - rect.bottom - 8;
     const spaceAbove = rect.top - headerH;
     const openUp = spaceBelow < 320 && spaceAbove > spaceBelow;
-    const maxHeight = Math.max(200, Math.min(380, openUp ? spaceAbove : spaceBelow));
+    const searchRowHeight = 56;
+    const maxHeight = Math.max(160, Math.min(380, (openUp ? spaceAbove : spaceBelow) - searchRowHeight));
     setPlacement(openUp ? "up" : "down");
     setListStyle(
       openUp
@@ -235,7 +236,8 @@ export default function MultiSelect({
             id={listId}
             role="listbox"
             aria-multiselectable="true"
-            className="overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            style={{ maxHeight: listStyle.maxHeight }}
+            className="min-h-0 overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {filtered.length === 0 ? (
               <li className="px-3 py-4 text-center text-sm text-muted-foreground">
