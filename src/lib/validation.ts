@@ -28,6 +28,7 @@ export const teacherSubmitSchema = z.object({
   salaryMin: money,
   salaryMax: money,
   availability: optional(50),
+  vacancyId: optional(64).nullable(),
 });
 
 export const vacancySubmitSchema = z

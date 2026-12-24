@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
-import { encodeSubjects } from "@/lib/subjects";
+import { encodeSubjects, formatSubjects } from "@/lib/subjects";
 import { parseBody, teacherSubmitSchema, verifyPatchSchema } from "@/lib/validation";
 
 export async function GET(req: Request) {
@@ -30,7 +30,74 @@ export async function POST(req: Request) {
       verified: false,
     },
   });
+
+  // Notify the owner about the new teacher signup.
+  let vacancyTitle = "";
+  if (b.vacancyId) {
+    const vacancy = await prisma.vacancy.findUnique({
+      where: { id: b.vacancyId },
+      include: { school: true },
+    });
+    if (vacancy) {
+      vacancyTitle = `${formatSubjects(vacancy.subject, "ar")} — ${vacancy.school.name}`;
+    }
+  }
+  await sendTeacherSignupEmail(teacher, b.city, vacancyTitle).catch((err) => {
+    console.error("teacher signup email failed", err);
+  });
+
+  // If the signup came from a vacancy page, record the application.
+  if (b.vacancyId) {
+    const vacancy = await prisma.vacancy.findUnique({ where: { id: b.vacancyId } });
+    if (vacancy) {
+      await prisma.match.upsert({
+        where: { teacherId_vacancyId: { teacherId: teacher.id, vacancyId: b.vacancyId } },
+        create: { teacherId: teacher.id, vacancyId: b.vacancyId, status: "Applied", score: 0 },
+        update: { status: "Applied" },
+      }).catch((err) => console.error("match create failed", err));
+    }
+  }
+
   return NextResponse.json(teacher);
+}
+
+async function sendTeacherSignupEmail(
+  teacher: { fullName: string; phone: string; subjects: string; educationStage: string },
+  governorate: string,
+  vacancyTitle: string,
+) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+  const from = process.env.RESEND_FROM || "Muallem <onboarding@resend.dev>";
+  const to = process.env.NOTIFY_EMAIL || "muallem.co@gmail.com";
+  const subjectList = formatSubjects(teacher.subjects, "ar");
+  const lines = [
+    `اسم المدرس: ${teacher.fullName}`,
+    `رقم التليفون: ${teacher.phone}`,
+    `المادة: ${subjectList}`,
+    `المرحلة: ${teacher.educationStage}`,
+    `المحافظة: ${governorate}`,
+  ];
+  if (vacancyTitle) lines.push(`الوظيفة: ${vacancyTitle}`);
+  const text = lines.join("\\n");
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject: `تسجيل مدرس جديد: ${teacher.fullName}`,
+      text,
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Resend ${res.status}: ${body}`);
+  }
 }
 
 export async function PATCH(req: Request) {

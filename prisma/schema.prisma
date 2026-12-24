@@ -65,6 +65,7 @@ model Match {
   vacancy    Vacancy  @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
   score      Int      @default(0)
   status     String   @default("Proposed")
+  fee        Int?
   createdAt  DateTime @default(now())
 
   @@unique([teacherId, vacancyId])

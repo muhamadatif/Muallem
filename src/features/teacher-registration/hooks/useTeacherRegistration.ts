@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -10,6 +11,8 @@ import { createTeacher } from "../services/teacher.service";
 export const useTeacherRegistration = () => {
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
+  const searchParams = useSearchParams();
+  const vacancyId = searchParams.get("vacancy") ?? "";
 
   const form = useForm<TeacherFormValues>({
     resolver: zodResolver(teacherSchema),
@@ -26,6 +29,7 @@ export const useTeacherRegistration = () => {
       salaryMin: "",
       salaryMax: "",
       notes: "",
+      vacancyId,
     } as Partial<TeacherFormValues>,
   });
 
