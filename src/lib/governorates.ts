@@ -65,7 +65,8 @@ export const citiesByGovernorate: Record<string, CityName[]> = {
     { ar: "التجمع الخامس", en: "Fifth Settlement" },
     { ar: "الشروق", en: "Shorouk" },
     { ar: "مدينة بدر", en: "Badr City" },
-  ],
+      { ar: "العاصمة الإدارية الجديدة", en: "New Administrative Capital" },
+],
   "الجيزة": [
     { ar: "الدقي", en: "Dokki" },
     { ar: "المهندسين", en: "Mohandessin" },
@@ -76,7 +77,8 @@ export const citiesByGovernorate: Record<string, CityName[]> = {
     { ar: "فيصل", en: "Faisal" },
     { ar: "إمبابة", en: "Imbaba" },
     { ar: "أوسيم", en: "Ausim" },
-  ],
+      { ar: "المريوطية", en: "Al Marioutiya" },
+],
   "الإسكندرية": [
     { ar: "سموحة", en: "Smouha" },
     { ar: "ميامي", en: "Miami" },
@@ -86,7 +88,8 @@ export const citiesByGovernorate: Record<string, CityName[]> = {
     { ar: "برج العرب", en: "Borg El Arab" },
     { ar: "العجمي", en: "Agami" },
     { ar: "الإبراهيمية", en: "Ibrahimia" },
-  ],
+      { ar: "السيوف", en: "Al Seyouf" },
+],
   "الدقهلية": [
     { ar: "المنصورة", en: "Mansoura" },
     { ar: "طلخا", en: "Talkha" },

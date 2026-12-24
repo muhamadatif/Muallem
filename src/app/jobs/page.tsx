@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import JobsBrowser from "@/features/jobs/components/JobsBrowser";
+import JobsPageHeader from "@/features/jobs/components/JobsPageHeader";
+import JobsPagination from "@/features/jobs/components/JobsPagination";
 import { listPublicJobs, type JobFilters } from "@/features/jobs/server/jobs.queries";
 import { SITE_NAME_AR } from "@/lib/site";
 
@@ -43,37 +44,10 @@ export default async function JobsPage({ searchParams }: { searchParams: SearchP
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <header className="mb-10 max-w-2xl">
-        <h1 className="text-3xl font-bold sm:text-4xl">الوظايف المفتوحة</h1>
-        <p className="mt-3 text-muted-foreground">
-          مدارس وكليات وحضانات بتدور على مدرسين دلوقتي. اختار المادة والمرحلة والمحافظة اللي تناسبك.
-        </p>
-      </header>
-      <JobsBrowser jobs={jobs} filters={{ subject: filters.subject, stage: filters.stage, governorate: filters.governorate }} />
+      <JobsPageHeader />
+      <JobsBrowser jobs={jobs} total={total} filters={{ subject: filters.subject, stage: filters.stage, governorate: filters.governorate }} />
 
-      {totalPages > 1 && (
-        <nav aria-label="pagination" className="mt-10 flex items-center justify-center gap-2 text-sm">
-          {page > 1 && (
-            <Link
-              href={buildPageUrl(filters, page - 1)}
-              className="rounded-full border border-border px-4 py-2 transition hover:bg-muted"
-            >
-              ← {page - 1}
-            </Link>
-          )}
-          <span className="px-3 text-muted-foreground">
-            {page} / {totalPages}
-          </span>
-          {page < totalPages && (
-            <Link
-              href={buildPageUrl(filters, page + 1)}
-              className="rounded-full bg-primary-dark px-4 py-2 text-white transition hover:bg-foreground"
-            >
-              {page + 1} →
-            </Link>
-          )}
-        </nav>
-      )}
+      <JobsPagination page={page} totalPages={totalPages} filters={{ subject: filters.subject, stage: filters.stage, governorate: filters.governorate }} />
     </div>
   );
 }

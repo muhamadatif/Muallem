@@ -10,9 +10,9 @@ import { subjectOptions } from "@/lib/subjects";
 import type { JobFilters, PublicJob } from "../server/jobs.queries";
 import { pick, postedText, salaryText } from "../lib/format";
 
-type Props = { jobs: PublicJob[]; filters: Omit<JobFilters, "page"> };
+type Props = { jobs: PublicJob[]; total: number; filters: Omit<JobFilters, "page"> };
 
-export default function JobsBrowser({ jobs, filters }: Props) {
+export default function JobsBrowser({ jobs, total, filters }: Props) {
   const { lang } = useLang();
   const ar = lang === "ar";
   const router = useRouter();
@@ -57,7 +57,7 @@ export default function JobsBrowser({ jobs, filters }: Props) {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        {ar ? `${jobs.length} وظيفة مفتوحة` : `${jobs.length} open ${jobs.length === 1 ? "job" : "jobs"}`}
+        {ar ? `${total} وظيفة مفتوحة` : `${total} open ${total === 1 ? "job" : "jobs"}`}
       </p>
 
       {jobs.length === 0 ? (

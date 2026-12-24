@@ -52,6 +52,7 @@ const institutionOf = (type: string): Bilingual =>
 const localizePlace = (value: string | null): Bilingual | null => {
   if (!value) return null;
   const governorateIndex = governoratesAr.indexOf(value);
+  if (value === "أخرى" || value === "Other") return { ar: "أخرى", en: "Other" };
   if (governorateIndex >= 0) return { ar: value, en: governoratesEn[governorateIndex] };
   const englishIndex = governoratesEn.indexOf(value);
   if (englishIndex >= 0) return { ar: governoratesAr[englishIndex], en: value };

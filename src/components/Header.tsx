@@ -29,27 +29,35 @@ export default function Header() {
   useEffect(() => {
     if (pathname !== "/") return;
     const sectionIds = ["how", "jobs", "faq"];
-    const updateActive = () => {
-      let current = "";
-      let closest = Number.POSITIVE_INFINITY;
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const distance = Math.abs(el.getBoundingClientRect().top - 160);
-        if (distance < closest) {
-          closest = distance;
-          current = `#${id}`;
+    const ratios = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target.id, entry.intersectionRatio);
         }
-      }
-      setActiveHash(current);
-    };
-    updateActive();
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("resize", updateActive);
-    return () => {
-      window.removeEventListener("scroll", updateActive);
-      window.removeEventListener("resize", updateActive);
-    };
+        // Keep nothing highlighted while the hero is in view.
+        if (window.scrollY < 120) {
+          setActiveHash("");
+          return;
+        }
+        let best = "";
+        let bestRatio = 0.12;
+        for (const id of sectionIds) {
+          const ratio = ratios.get(id) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            best = `#${id}`;
+          }
+        }
+        setActiveHash(best);
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },
+    );
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
   }, [pathname]);
 
   const links = [
