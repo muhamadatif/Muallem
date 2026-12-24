@@ -1,8 +1,26 @@
 import type { MetadataRoute } from "next";
+import { listPublicJobs } from "@/features/jobs/server/jobs.queries";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: SITE_URL, lastModified: new Date("2026-01-01"), changeFrequency: "weekly", priority: 1 },
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { jobs } = await listPublicJobs();
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/schools`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/teachers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/jobs`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
   ];
+  const jobPages: MetadataRoute.Sitemap = jobs
+    .filter((job) => job.open)
+    .map((job) => ({
+      url: `${SITE_URL}/jobs/${job.id}`,
+      lastModified: new Date(job.postedAt),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+  return [...staticPages, ...jobPages];
 }

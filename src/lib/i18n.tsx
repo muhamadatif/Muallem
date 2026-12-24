@@ -18,6 +18,7 @@ const translations = {
       needTeacher: "محتاج مدرس",
       beTeacher: "أنا مدرس",
       faq: "أسئلة شائعة",
+      jobs: "الوظايف",
       toggle: "EN",
     },
     hero: {
@@ -143,7 +144,8 @@ const translations = {
     footer: {
       contact: "تواصل معانا",
       legal: "معلومات قانونية",
-      privacy: "الخصوصية · الشروط · احذف بياناتي",
+      privacyLabel: "الخصوصية",
+      termsLabel: "الشروط",
       rights: "جميع الحقوق محفوظة.",
     },
     stages: ["حضانة", "ابتدائي", "إعدادي", "ثانوي", "كلية"],
@@ -156,6 +158,7 @@ const translations = {
       needTeacher: "I need a teacher",
       beTeacher: "I am a teacher",
       faq: "FAQ",
+      jobs: "Jobs",
       toggle: "AR",
     },
     hero: {
@@ -283,7 +286,8 @@ const translations = {
     footer: {
       contact: "Contact",
       legal: "Legal",
-      privacy: "Privacy · Terms · Remove my data",
+      privacyLabel: "Privacy",
+      termsLabel: "Terms",
       rights: "All rights reserved.",
     },
     stages: ["Nursery", "Primary", "Prep", "Secondary", "College"],

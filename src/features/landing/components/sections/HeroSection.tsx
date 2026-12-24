@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import CountUp from "@/components/CountUp";
 import { useLang } from "@/lib/i18n";
 import { WEEKLY_MATCH_THRESHOLD } from "@/lib/site";
@@ -41,18 +42,24 @@ export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number
             {t.hero.subtitle}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#need-teacher"
+            <Link
+              href="/schools"
               className="rounded-full bg-primary-dark px-6 py-3 font-semibold text-white shadow-lg shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.97]"
             >
               {t.hero.cta1}
-            </a>
-            <a
-              href="#be-teacher"
+            </Link>
+            <Link
+              href="/teachers"
               className="rounded-full border border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary/5"
             >
               {t.hero.cta2}
-            </a>
+            </Link>
+            <Link
+              href="/jobs"
+              className="rounded-full px-6 py-3 font-semibold text-primary-dark transition hover:bg-primary/5"
+            >
+              {lang === "ar" ? "شوف الوظايف المفتوحة" : "Browse open jobs"}
+            </Link>
           </div>
           <div className="mt-8 flex flex-wrap gap-6 text-sm text-muted-foreground">
             <span>✓ {t.hero.s1}</span>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import { SITE_EMAIL, SITE_PHONE } from "@/lib/site";
 
@@ -55,7 +56,14 @@ export default function Footer() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-xs text-teal-100/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {t.siteName}. {t.footer.rights}</p>
-          <p>{t.footer.privacy}</p>
+          <nav aria-label={ar ? "قانوني" : "Legal"} className="flex items-center gap-4">
+            <Link href="/privacy" className="transition hover:text-amber-200">
+              {t.footer.privacyLabel}
+            </Link>
+            <Link href="/terms" className="transition hover:text-amber-200">
+              {t.footer.termsLabel}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

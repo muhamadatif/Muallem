@@ -15,7 +15,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative bg-white min-h-screen flex flex-col justify-center py-16"
+      className="relative min-h-screen scroll-mt-24 bg-white flex flex-col justify-center py-16"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       <div className="mx-auto max-w-3xl px-4">
