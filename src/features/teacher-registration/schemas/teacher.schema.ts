@@ -22,6 +22,7 @@ export const teacherStep4Schema = z.object({
   salaryMin: z.string().optional(),
   salaryMax: z.string().optional(),
   notes: z.string().optional(),
+  cvUrl: z.string().optional(),
   vacancyId: z.string().optional(),
 });
 

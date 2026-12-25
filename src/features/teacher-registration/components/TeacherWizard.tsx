@@ -1,6 +1,8 @@
 ﻿"use client";
 
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSearchParams } from "next/navigation";
 import { useLang } from "@/lib/i18n";
 import { useTeacherRegistration } from "../hooks/useTeacherRegistration";
 import StepPersonal from "./steps/StepPersonal";
@@ -16,13 +18,40 @@ export default function TeacherWizard() {
   const { t, lang } = useLang();
   const tr = t.teacher;
   const w = t.wizard;
+  const searchParams = useSearchParams();
+  const vacancyId = searchParams.get("vacancy");
   const { form, step, next, back, done, isSubmitting, error } = useTeacherRegistration();
+  const [vacancyTitle, setVacancyTitle] = useState("");
+  const [vacancyArea, setVacancyArea] = useState("");
+
+  useEffect(() => {
+    if (!vacancyId) return;
+    let active = true;
+    fetch(`/api/jobs/${vacancyId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((job) => {
+        if (!active || !job) return;
+        setVacancyTitle(job.subject?.ar ?? "");
+        setVacancyArea(job.district?.ar ?? job.governorate?.ar ?? "");
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [vacancyId]);
 
   if (done) {
+    const applied = !!vacancyId && !!vacancyTitle;
     return (
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card rounded-2xl p-8 text-center">
         <SuccessCheck />
-        <p className="text-lg font-semibold">{w.successTeacher}</p>
+        <p className="text-lg font-semibold">
+          {applied
+            ? lang === "ar"
+              ? `وصلنا تقديمك على وظيفة «${vacancyTitle}»${vacancyArea ? ` في ${vacancyArea}` : ""}. شكرًا ليك! هنراجعه ونربطك خلال 24 ساعة.`
+              : `We received your application for “${vacancyTitle}”${vacancyArea ? ` in ${vacancyArea}` : ""}. Thanks! We'll review it and get back to you within 24 hours.`
+            : w.successTeacher}
+        </p>
       </motion.div>
     );
   }
