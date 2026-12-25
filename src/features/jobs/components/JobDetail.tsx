@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import type { PublicJob } from "../server/jobs.queries";
-import { pick, postedText, salaryText } from "../lib/format";
+import { jobSubjectTitle, pick, postedText, salaryText } from "../lib/format";
 
 export default function JobDetail({ job }: { job: PublicJob }) {
   const { lang } = useLang();
@@ -25,8 +25,8 @@ export default function JobDetail({ job }: { job: PublicJob }) {
       </Link>
 
       <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
-        {ar ? "مطلوب مدرّس " : "Teacher needed: "}
-        {pick(job.subject, lang)}
+        {ar ? "مطلوب " : "Teacher needed: "}
+        {jobSubjectTitle(job.subjectRaw, lang)}
       </h1>
 
       <dl className="mt-8 grid gap-4 rounded-3xl border border-white/70 bg-white/80 p-6 shadow-lg shadow-primary/5 backdrop-blur-md sm:grid-cols-2">
@@ -71,9 +71,7 @@ export default function JobDetail({ job }: { job: PublicJob }) {
         <p className="text-sm font-semibold text-white">
           {ar ? "بنراجع طلبك وهنكلّمك خلال 24 ساعة." : "We review your application and contact you within 24 hours."}
         </p>
-        <p className="mt-2 text-xs text-teal-50/80">
-          {ar ? "مش بنعرض أسماء المؤسسات في الإعلانات." : "We don't show institution names in job ads."}
-        </p>
+
         <p className="mt-2 text-sm leading-7 text-teal-50/90">
           {ar
             ? "بياناتك تُحفظ بسرّية. لو الوظيفة مناسبة ليك، سجّل ملفك وقدّم عليها، وفريق مُعلِّم هيتواصل معاك."

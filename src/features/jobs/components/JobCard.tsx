@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import type { PublicJob } from "../server/jobs.queries";
-import { jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
+import { jobSubjectTitle, levelLabel, pick, postedText, sameStage, salaryText } from "../lib/format";
 
 const Icon = ({ d }: { d: string }) => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-primary/70" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -16,7 +16,8 @@ export default function JobCard({ job }: { job: PublicJob }) {
   const ar = lang === "ar";
   const level = levelLabel(job.level, lang);
   const stageText = pick(job.stage, lang);
-  const showLevel = !!level && level !== stageText;
+  const showLevel = !!level;
+  const showStage = !(level && sameStage(level, stageText));
 
   return (
     <li>
@@ -40,10 +41,12 @@ export default function JobCard({ job }: { job: PublicJob }) {
         )}
 
         <div className="flex flex-col gap-2.5 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Icon d="M22 10v6M2 10l10-5 10 5-10 5z M6 12v5c3 3 9 3 12 0v-5" />
-            {pick(job.stage, lang)}
-          </span>
+          {showStage && (
+            <span className="inline-flex items-center gap-2">
+              <Icon d="M22 10v6M2 10l10-5 10 5-10 5z M6 12v5c3 3 9 3 12 0v-5" />
+              {stageText}
+            </span>
+          )}
           <span className="inline-flex items-center gap-2">
             <Icon d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z M12 10m-3 0a3 3 0 1 0 6 0 3 3 0 1 0 -6 0" />
             {pick(job.governorate, lang)}
@@ -60,7 +63,7 @@ export default function JobCard({ job }: { job: PublicJob }) {
           <span className="inline-flex items-center gap-1 font-semibold text-primary-dark transition-all group-hover:gap-2">
             {ar ? "قدّم على الوظيفة" : "Apply"}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14 M12 5l7 7-7 7" />
+              <path d={ar ? "M19 12H5 M12 19l-7-7 7-7" : "M5 12h14 M12 5l7 7-7 7"} />
             </svg>
           </span>
         </div>

@@ -37,6 +37,21 @@ const LEVEL_LABELS_AR: Record<string, string> = {
   "Primary (upper primary)": "ابتدائي (المرحلة العليا)",
 };
 
+const STAGE_SYNONYMS: Record<string, string> = {
+  "جميع المراحل": "all",
+  "كل المراحل": "all",
+  "المرحلة غير محددة": "unspecified",
+  "غير محدد": "unspecified",
+  "all stages": "all",
+  "not specified": "unspecified",
+};
+
+export const sameStage = (levelText: string, stageText: string): boolean => {
+  const normalize = (value: string) =>
+    STAGE_SYNONYMS[value.trim().toLowerCase()] ?? value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  return normalize(levelText) === normalize(stageText);
+};
+
 export const levelLabel = (level: string | null, lang: Lang): string | null => {
   if (!level) return null;
   if (lang !== "ar") return level;
