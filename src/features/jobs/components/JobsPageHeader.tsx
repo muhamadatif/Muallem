@@ -7,7 +7,7 @@ export default function JobsPageHeader() {
   const ar = lang === "ar";
   return (
     <header className="mb-10 max-w-2xl">
-      <h1 className="text-3xl font-bold sm:text-4xl">{ar ? "الوظايف المفتوحة" : "Open jobs"}</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl">{ar ? "الوظائف المفتوحة" : "Open jobs"}</h1>
       <p className="mt-3 text-muted-foreground">
         {ar
           ? "مدارس وكليات وحضانات بتدور على مدرسين دلوقتي. اختار المادة والمرحلة والمحافظة اللي تناسبك."

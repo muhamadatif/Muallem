@@ -34,7 +34,7 @@ export default function NeedTeacherSection() {
             height={1800}
             loading="lazy"
             decoding="async"
-            className="mt-6 hidden aspect-[4/3] w-full rounded-2xl object-cover lg:block lg:aspect-auto lg:h-[420px]"
+            className="mt-6 aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[420px]"
           />
         </motion.div>
         <div className="scroll-mt-[88px]">

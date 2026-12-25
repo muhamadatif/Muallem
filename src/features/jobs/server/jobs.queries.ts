@@ -106,6 +106,15 @@ const toPublicJob = (row: JobRow): PublicJob => ({
 
 const PAGE_SIZE = 12;
 
+export const listAllPublicJobs = async (filters: Omit<JobFilters, "page"> = {}): Promise<PublicJob[]> => {
+  const rows = await prisma.vacancy.findMany({
+    where: { status: "Open" },
+    select: JOB_SELECT,
+    orderBy: { createdAt: "desc" },
+  });
+  return rows.filter((row) => matchesFilters(row, filters)).map(toPublicJob);
+};
+
 export const listPublicJobs = async (filters: JobFilters = {}): Promise<{ jobs: PublicJob[]; total: number; totalPages: number; page: number }> => {
   const rows = await prisma.vacancy.findMany({
     where: { status: "Open" },

@@ -38,9 +38,9 @@ export default function JobDetail({ job }: { job: PublicJob }) {
         ))}
       </dl>
 
-      <section className="mt-8 rounded-3xl border border-white/70 bg-white/80 p-6 shadow-lg shadow-primary/5 backdrop-blur-md">
-        <h2 className="text-xl font-bold text-foreground">{ar ? "تفاصيل الوظيفة" : "Job details"}</h2>
-        {job.description || job.requirements || job.workingHours || job.startDate ? (
+      {(job.description || job.requirements || job.workingHours || job.startDate) && (
+        <section className="mt-8 rounded-3xl border border-white/70 bg-white/80 p-6 shadow-lg shadow-primary/5 backdrop-blur-md">
+          <h2 className="text-xl font-bold text-foreground">{ar ? "المتطلبات" : "Requirements"}</h2>
           <div className="mt-4 flex flex-col gap-4 text-sm leading-7 text-foreground/85">
             {job.description && (
               <div>
@@ -49,10 +49,7 @@ export default function JobDetail({ job }: { job: PublicJob }) {
               </div>
             )}
             {job.requirements && (
-              <div>
-                <h3 className="font-semibold text-foreground">{ar ? "المتطلبات" : "Requirements"}</h3>
-                <p className="mt-1 whitespace-pre-line">{job.requirements}</p>
-              </div>
+              <p className="whitespace-pre-line">{job.requirements}</p>
             )}
             {job.workingHours && (
               <div>
@@ -67,12 +64,8 @@ export default function JobDetail({ job }: { job: PublicJob }) {
               </div>
             )}
           </div>
-        ) : (
-          <p className="mt-4 text-sm text-muted-foreground">
-            {ar ? "لم تُضف المؤسسة تفاصيل إضافية. تواصل معنا على واتساب لأي استفسار." : "The institution did not add further details. Contact us on WhatsApp for any questions."}
-          </p>
-        )}
-      </section>
+        </section>
+      )}
 
       <div className="mt-8 rounded-3xl bg-primary-dark p-6 text-white">
         <p className="text-sm font-semibold text-white">

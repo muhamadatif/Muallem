@@ -7,7 +7,7 @@ const text = (max: number) => z.string().trim().max(max);
 const required = (max: number) => z.string().trim().min(1).max(max);
 const optional = (max: number) => z.union([text(max), z.literal("")]).optional().nullable();
 const money = z.union([z.string().regex(/^\d{0,9}$/), z.number().int().nonnegative()]).optional().nullable();
-const phone = z.string().trim().transform((v) => v.replace(/\s+/g, "")).pipe(z.string().regex(/^(01[0125]\d{8}|\+?201[0125]\d{8})$/));
+const phone = z.string().trim().transform((v) => v.replace(/\s+/g, "").replace(/^0020/, "+20")).pipe(z.string().regex(/^(01[0125]\d{8}|\+?201[0125]\d{8})$/));
 const email = z.union([z.string().trim().email().max(120), z.literal("")]).optional().nullable();
 
 const subjectKey = z.enum(SUBJECT_KEYS);

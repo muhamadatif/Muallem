@@ -15,6 +15,8 @@ export default function JobCard({ job }: { job: PublicJob }) {
   const { lang } = useLang();
   const ar = lang === "ar";
   const level = levelLabel(job.level, lang);
+  const stageText = pick(job.stage, lang);
+  const showLevel = !!level && level !== stageText;
 
   return (
     <li>
@@ -31,7 +33,7 @@ export default function JobCard({ job }: { job: PublicJob }) {
           </span>
         </div>
 
-        {level && (
+        {showLevel && (
           <span className="inline-flex w-fit items-center rounded-lg bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
             {level}
           </span>
