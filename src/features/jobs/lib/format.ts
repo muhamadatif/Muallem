@@ -1,17 +1,93 @@
 import type { Bilingual } from "../server/jobs.queries";
+import { decodeSubjects, formatSubjects, subjectLabel } from "@/lib/subjects";
 
 type Lang = "ar" | "en";
 
 export const pick = (value: Bilingual, lang: Lang) => (lang === "ar" ? value.ar : value.en);
 
-export const salaryText = (min: number | null, max: number | null, lang: Lang) => {
-  if (min === null && max === null) return lang === "ar" ? "قابل للتفاوض" : "Negotiable";
+export const salaryText = (min: number | null, max: number | null, lang: Lang, detailed = false) => {
+  if (min === null && max === null) {
+    if (lang !== "ar") return "Negotiable";
+    return detailed ? "قابل للتفاوض، يُحدَّد بعد المقابلة" : "الراتب قابل للتفاوض";
+  }
   const locale = lang === "ar" ? "ar-EG" : "en-US";
   const unit = lang === "ar" ? "جنيه" : "EGP";
-  const fmt = (n: number) => n.toLocaleString(locale);
+  const fmt = (n: number) => n.toLocaleString(locale, { numberingSystem: "latn" });
   if (min !== null && max !== null) return `${fmt(min)} – ${fmt(max)} ${unit}`;
   return `${fmt((min ?? max) as number)} ${unit}`;
 };
 
 export const postedText = (iso: string, lang: Lang) =>
-  new Date(iso).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  new Date(iso).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" });
+
+const ROLE_NOUNS: Record<string, string> = {
+  arabic: "لغة عربية",
+  english: "لغة إنجليزية",
+  french: "لغة فرنسية",
+  german: "لغة ألمانية",
+  spanish: "لغة إسبانية",
+  italian: "لغة إيطالية",
+  russian: "لغة روسية",
+  chinese: "لغة صينية",
+  japanese: "لغة يابانية",
+  turkish: "لغة تركية",
+  "arabic-non-native": "العربية لغير الناطقين",
+  quran: "القرآن والتجويد",
+  math: "رياضيات",
+  physics: "فيزياء",
+  chemistry: "كيمياء",
+  biology: "أحياء",
+  science: "علوم",
+  astronomy: "فلك",
+  geology: "جيولوجيا",
+  "environmental-science": "علوم بيئية",
+  history: "تاريخ",
+  geography: "جغرافيا",
+  civics: "تربية مدنية",
+  philosophy: "فلسفة",
+  psychology: "علم نفس",
+  sociology: "علم اجتماع",
+  economics: "اقتصاد",
+  "political-science": "علوم سياسية",
+  "islamic-studies": "تربية إسلامية",
+  "christian-studies": "تربية مسيحية",
+  ethics: "أخلاقيات",
+  "computer-science": "حاسوب",
+  "data-science": "علم بيانات",
+  ai: "ذكاء اصطناعي",
+  robotics: "روبوتات",
+  electronics: "إلكترونيات",
+  engineering: "هندسة",
+  art: "فن",
+  music: "تربية موسيقية",
+  drama: "مسرح",
+  pe: "تربية بدنية",
+  swimming: "سباحة",
+  "home-economics": "اقتصاد منزلي",
+  "early-childhood": "حضانة",
+  "primary-literacy": "قراءة وكتابة",
+  handwriting: "خط",
+  "special-education": "تربية خاصة",
+  "gifted-education": "رعاية موهوبين",
+  "study-skills": "مهارات دراسية",
+  "exam-prep": "تحضير امتحانات",
+  "international-curriculum": "مناهج دولية",
+  sat: "SAT",
+  "ielts-toefl": "IELTS/TOEFL",
+  "classroom-teacher": "فصل",
+  multimedia: "وسائط متعددة",
+  "design-manufacturing": "تصميم وتصنيع",
+  "business-studies": "إدارة أعمال",
+  other: "أخرى",
+};
+
+export const jobSubjectTitle = (raw: string | null | undefined, lang: Lang) => {
+  const keys = decodeSubjects(raw);
+  if (lang !== "ar") return formatSubjects(raw, lang);
+  if (keys.length === 0) return formatSubjects(raw, lang);
+  const nouns = keys.map((key) => {
+    if (key.startsWith("custom:")) return key.slice("custom:".length);
+    return ROLE_NOUNS[key] ?? subjectLabel(key, "ar");
+  });
+  return `مدرّس ${nouns.join(" و ")}`;
+};

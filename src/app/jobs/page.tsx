@@ -7,13 +7,13 @@ import { SITE_NAME_AR } from "@/lib/site";
 
 export const revalidate = 300;
 
-const TITLE = `الوظايف المفتوحة | ${SITE_NAME_AR}`;
-const DESCRIPTION = "وظايف تدريس مفتوحة في المدارس والكليات والحضانات في مصر. فلتر بالمادة والمرحلة والمحافظة وقدّم بسهولة.";
+const TITLE = `وظائف تدريس في المدارس والكليّات والحضانات في مصر | ${SITE_NAME_AR}`;
+const DESCRIPTION = "وظائف تدريس مفتوحة في المدارس والكليّات والحضانات في مصر. اختر المادة والمرحلة والمحافظة وقدّم بسهولة.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/jobs" },
+  alternates: { canonical: "/jobs", languages: { ar: "/jobs", en: "/jobs?lang=en" } },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/jobs", images: ["/og.jpg"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] },
 };

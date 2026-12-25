@@ -15,7 +15,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative min-h-screen scroll-mt-24 bg-white flex flex-col justify-center py-16"
+      className="relative min-h-screen scroll-mt-[88px] bg-white flex flex-col justify-center py-16"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       <div className="mx-auto max-w-3xl px-4">
@@ -32,7 +32,7 @@ export default function FaqSection() {
           <h2 className="mt-4 text-4xl font-bold">{t.faq.title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
             {lang === "ar"
-              ? "إجابات على أكثر الأسئلة شيوعاً"
+              ? "إجابات عن أكثر الأسئلة شيوعًا"
               : "Answers to the most common questions"}
           </p>
         </motion.div>

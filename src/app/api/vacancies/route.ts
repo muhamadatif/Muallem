@@ -38,9 +38,12 @@ export async function POST(req: Request) {
       level: b.level || null,
       educationStage: encodeStages(b.educationStage),
       location: b.location,
+      description: b.description || null,
+      requirements: b.requirements || null,
+      workingHours: b.workingHours || null,
+      startDate: b.startDate ? new Date(b.startDate) : null,
       salaryMin: b.salaryMin ? parseInt(String(b.salaryMin)) : null,
       salaryMax: b.salaryMax ? parseInt(String(b.salaryMax)) : null,
-      requirements: b.requirements || null,
       status: "Open",
     },
   });

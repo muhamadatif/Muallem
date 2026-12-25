@@ -10,7 +10,7 @@ export const REQUEST_STAGES: StageOption[] = [
   { key: "secondary", ar: "ثانوي", en: "Secondary" },
   { key: "college", ar: "كلية", en: "College" },
   { key: "all", ar: "كل المراحل", en: "All stages" },
-  { key: "unspecified", ar: "غير محدد", en: "Not specified" },
+  { key: "unspecified", ar: "المرحلة غير محددة", en: "Not specified" },
 ];
 
 export const REQUEST_STAGE_KEYS = REQUEST_STAGES.map((s) => s.key);

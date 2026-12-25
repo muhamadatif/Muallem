@@ -43,7 +43,7 @@ export default function HowItWorksSection() {
   return (
     <section
       id="how"
-      className="relative overflow-hidden min-h-screen scroll-mt-24 flex flex-col justify-center py-20"
+      className="relative overflow-hidden min-h-screen scroll-mt-[88px] flex flex-col justify-center py-20"
     >
       <video
         className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"

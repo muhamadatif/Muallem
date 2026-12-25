@@ -23,9 +23,9 @@ export default function BeTeacherSection() {
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
           variants={fadeUp}
-          className="lg:sticky lg:top-24"
+          className="hidden lg:sticky lg:top-24 lg:block"
         >
-          <h2 className="text-3xl font-bold">{t.beTeacher.title}</h2>
+          <h1 className="text-3xl font-bold">{t.beTeacher.title}</h1>
           <p className="mt-3 text-muted-foreground">{t.beTeacher.subtitle}</p>
           <img
             src="/images/teacher.webp"
@@ -37,7 +37,7 @@ export default function BeTeacherSection() {
             className="mt-6 aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[420px]"
           />
         </motion.div>
-        <div>
+        <div className="scroll-mt-[88px]">
           <TeacherWizard />
         </div>
       </div>

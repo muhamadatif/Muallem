@@ -27,9 +27,12 @@ export const useSchoolVacancy = () => {
       subjectOther: "",
       educationStage: [],
       location: "",
+      description: "",
+      requirements: "",
+      workingHours: "",
+      startDate: "",
       salaryMin: "",
       salaryMax: "",
-      requirements: "",
       notes: "",
     } as Partial<SchoolFormValues>,
   });
@@ -43,7 +46,20 @@ export const useSchoolVacancy = () => {
     const keys = SCHOOL_STEP_KEYS[step];
     if (keys && keys.length > 0) {
       const isValid = await form.trigger(keys as any);
-      if (!isValid) return;
+      if (!isValid) {
+        const firstInvalid = (keys as string[]).find((key) => form.formState.errors[key as keyof SchoolFormValues]);
+        if (firstInvalid) {
+          const primaryId = `school-${firstInvalid}`;
+          const fallbackId = `${primaryId}-input`;
+          const el = document.getElementById(primaryId) || document.getElementById(fallbackId);
+          if (el) {
+            const top = el.getBoundingClientRect().top + window.scrollY - 88;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+            if (el instanceof HTMLElement) el.focus();
+          }
+        }
+        return;
+      }
     }
     if (step < SCHOOL_STEP_KEYS.length - 1) {
       setStep((s) => s + 1);

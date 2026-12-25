@@ -57,7 +57,7 @@ export default function StepLocation({ form }: Props) {
               onBlur={field.onBlur}
               options={cities}
               disabled={!governorate}
-              placeholder={lang === "ar" ? "اختر المدينة" : "Choose city"}
+              placeholder={lang === "ar" ? "اختر المنطقة" : "Choose area"}
               invalid={!!errors.district}
             />
           )}
@@ -70,7 +70,8 @@ export default function StepLocation({ form }: Props) {
           type="number"
           id="teacher-yearsExperience" {...register("yearsExperience")}
           placeholder="5"
-          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          dir="ltr"
+          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-left text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div>
@@ -85,7 +86,7 @@ export default function StepLocation({ form }: Props) {
               onChange={field.onChange}
               onBlur={field.onBlur}
               options={avail.map((o) => ({ value: o, label: o }))}
-              placeholder={lang === "ar" ? "اختر" : "Choose"}
+              placeholder={lang === "ar" ? "اختر موعد البدء" : "Choose start time"}
             />
           )}
         />

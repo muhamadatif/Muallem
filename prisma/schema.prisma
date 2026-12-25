@@ -50,9 +50,12 @@ model Vacancy {
   level           String?
   educationStage  String
   location        String
+  description     String?
+  requirements    String?
+  workingHours    String?
+  startDate       DateTime?
   salaryMin       Int?
   salaryMax       Int?
-  requirements    String?
   status          String   @default("Open")
   createdAt       DateTime @default(now())
   matches         Match[]

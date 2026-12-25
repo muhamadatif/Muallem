@@ -58,7 +58,7 @@ export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number
               href="/jobs"
               className="rounded-full px-6 py-3 font-semibold text-primary-dark transition hover:bg-primary/5"
             >
-              {lang === "ar" ? "شوف الوظايف المفتوحة" : "Browse open jobs"}
+              {lang === "ar" ? "تصفّح الوظائف المفتوحة" : "Browse open jobs"}
             </Link>
           </div>
           <div className="mt-8 flex flex-wrap gap-6 text-sm text-muted-foreground">
@@ -90,7 +90,7 @@ export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number
               animate={{ scale: 1 }}
               transition={{ duration: 2.4, ease: "easeOut" }}
               src="/images/school-2.webp"
-              alt="Smiling school children sitting in a classroom"
+              alt="أطفال في فصل دراسي"
               className="h-[480px] w-full object-cover"
               loading="eager"
             />

@@ -5,11 +5,11 @@ import { REQUEST_STAGE_KEYS } from "@/lib/stages";
 export const schoolStep1Schema = z.object({
   applicantType: z.string().min(1, "required"),
   schoolName: z.string().min(1, "required"),
-  schoolType: z.string().optional(),
+  schoolType: z.string().min(1, "required"),
   city: z.string().min(1, "required"),
   district: z.string().min(1, "required"),
   contactPerson: z.string().optional(),
-  phone: z.string().min(1, "required"),
+  phone: z.string().trim().transform((v) => v.replace(/\\s+/g, "")).pipe(z.string().regex(/^(01[0125]\\d{8}|\\+?201[0125]\\d{8})$/, "invalid")),
   email: z.string().optional(),
 });
 
@@ -18,6 +18,10 @@ export const schoolStep2Schema = z.object({
   subjectOther: z.string().optional(),
   educationStage: z.array(z.enum(REQUEST_STAGE_KEYS)).min(1, "required"),
   location: z.string().min(1, "required"),
+  description: z.string().optional(),
+  requirements: z.string().optional(),
+  workingHours: z.string().optional(),
+  startDate: z.string().optional(),
 });
 
 export const schoolStep3Schema = z.object({
@@ -42,6 +46,6 @@ export type SchoolFormValues = z.infer<typeof schoolStep1Schema> &
 
 export const SCHOOL_STEP_KEYS = [
   ["applicantType", "schoolName", "schoolType", "city", "district"] as (keyof SchoolFormValues)[],
-  ["subject", "subjectOther", "educationStage", "location"] as (keyof SchoolFormValues)[],
+  ["subject", "subjectOther", "educationStage", "location", "description", "requirements", "workingHours", "startDate"] as (keyof SchoolFormValues)[],
   ["salaryMin", "salaryMax", "requirements", "notes"] as (keyof SchoolFormValues)[],
 ] as const;

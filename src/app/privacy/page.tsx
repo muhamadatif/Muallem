@@ -4,8 +4,9 @@ import { PRIVACY_SECTIONS } from "@/features/legal/content";
 
 export const metadata: Metadata = {
   title: "سياسة الخصوصية | مُعلِّم",
-  description: "إزاي مُعلِّم بيجمع بياناتك ويستخدمها ويحميها، وإزاي تتواصل معانا لو عايز تعدّل أو تحذف بياناتك.",
-  alternates: { canonical: "/privacy" },
+  description: "كيف تجمع مُعلِّم بياناتك وتستخدمها وتحميها، وكيف تتواصل معنا لتعديل بياناتك أو حذفها.",
+  alternates: { canonical: "/privacy", languages: { ar: "/privacy", en: "/privacy?lang=en" } },
+  openGraph: { url: "/privacy", images: ["/og.jpg"] },
 };
 
 export default function PrivacyPage() {

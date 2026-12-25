@@ -15,14 +15,17 @@ export default function StepPersonal({ form }: Props) {
   const { register, setValue, watch, formState: { errors } } = form;
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
+  const [fileName, setFileName] = useState("");
   const cvUrl = watch("cvUrl");
 
   const onFileChange = async (file: File | null) => {
     setUploadError("");
     if (!file) {
       setValue("cvUrl", "", { shouldDirty: true });
+      setFileName("");
       return;
     }
+    setFileName(file.name);
     setUploading(true);
     try {
       const fd = new FormData();
@@ -58,25 +61,55 @@ export default function StepPersonal({ form }: Props) {
         <input
           id="teacher-phone" {...register("phone")}
           placeholder="+20 10X XXX XXXX"
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          dir="ltr"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
-        {errors.phone && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
+        {errors.phone && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "أدخل رقم هاتف صحيح، مثل 01012345678" : "Enter a valid phone number, e.g. 01012345678"}</p>}
+      </div>
+      <div>
+        <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-email">{lang === "ar" ? "البريد الإلكتروني (اختياري)" : "Email (optional)"}</label>
+        <input
+          id="teacher-email" {...register("email")}
+          type="email"
+          dir="ltr"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        />
       </div>
       <div>
         <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-cv">
-          {lang === "ar" ? "السيرة الذاتية (PDF/DOC، اختياري)" : "CV (PDF/DOC, optional)"}
+          {lang === "ar" ? "السيرة الذاتية (ملف PDF أو Word، اختياري)" : "CV (PDF or Word, optional)"}
         </label>
         <input
           id="teacher-cv"
           type="file"
           accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
           onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="sr-only"
         />
+        <label
+          htmlFor="teacher-cv"
+          className="flex min-h-11 w-full cursor-pointer items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold text-primary transition hover:bg-muted"
+        >
+          {lang === "ar" ? "ارفع سيرتك الذاتية (PDF أو DOC)" : "Upload your CV (PDF or DOC)"}
+        </label>
         {uploading && <p className="mt-1 text-xs text-muted-foreground">{lang === "ar" ? "جارٍ الرفع..." : "Uploading..."}</p>}
         {uploadError && <p className="mt-1 text-xs text-destructive">{uploadError}</p>}
         {cvUrl && !uploading && (
-          <p className="mt-1 text-xs text-emerald-700">{lang === "ar" ? "تم رفع السيرة الذاتية." : "CV uploaded."}</p>
+          <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/40 px-3 py-2 text-xs">
+            <span className="min-w-0 truncate text-foreground">{fileName || (lang === "ar" ? "السيرة الذاتية" : "CV")}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setValue("cvUrl", "", { shouldDirty: true });
+                setFileName("");
+                const input = document.getElementById("teacher-cv") as HTMLInputElement | null;
+                if (input) input.value = "";
+              }}
+              className="shrink-0 font-semibold text-destructive hover:underline"
+            >
+              {lang === "ar" ? "إزالة" : "Remove"}
+            </button>
+          </div>
         )}
         <input type="hidden" {...register("cvUrl")} />
         <p className="mt-1 text-xs text-muted-foreground">

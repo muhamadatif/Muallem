@@ -3,7 +3,8 @@ import { SUBJECT_KEYS } from "@/lib/subjects";
 
 export const teacherStep1Schema = z.object({
   fullName: z.string().min(1, "required"),
-  phone: z.string().min(1, "required"),
+  phone: z.string().trim().transform((v) => v.replace(/\\s+/g, "")).pipe(z.string().regex(/^(01[0125]\\d{8}|\\+?201[0125]\\d{8})$/, "invalid")),
+  email: z.string().optional(),
 });
 
 export const teacherStep2Schema = z.object({

@@ -8,16 +8,16 @@ import { SITE_EMAIL, SITE_NAME, SITE_NAME_AR, SITE_PHONE, SITE_URL } from "@/lib
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap", weight: ["300", "400", "500", "600", "700"] });
 
-const TITLE = `${SITE_NAME_AR} | ${SITE_NAME} — ربط المدارس بالمدرسين في مصر`;
+const TITLE = `وظائف تدريس ومدرّسون للمدارس الخاصة والحضانات في مصر | ${SITE_NAME_AR}`;
 const DESCRIPTION =
-  "مُعلِّم بيربط المدارس الخاصة والكليات والحضانات وأولياء الأمور بمدرسين مؤهلين في كل محافظات مصر. التسجيل للمدرسين مجاني.";
+  "منصّة تربط المدارس الخاصة والكليّات والحضانات بمدرّسين مؤهّلين في جميع محافظات مصر. التسجيل مجاني للمدرّسين، وضمان استبدال لمدة شهر للمؤسسات.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   keywords: ["مدرس خصوصي", "مدرسين للمدارس", "مدرس حضانة", "مدرس ابتدائي", "مدرس ثانوي", "مدرس كلية", "Muallem", "مُعلِّم"],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { ar: "/", en: "/?lang=en" } },
   openGraph: {
     type: "website",
     locale: "ar_EG",

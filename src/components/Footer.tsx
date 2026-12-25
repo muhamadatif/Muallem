@@ -17,14 +17,14 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24 overflow-hidden bg-primary-dark text-white">
+    <footer className="relative mt-12 overflow-hidden bg-primary-dark text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 end-0 h-72 w-72 rounded-full bg-teal-300/10 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 start-0 h-72 w-72 rounded-full bg-amber-300/10 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.2fr_1fr] md:gap-16">
         <div>
           <p className="text-2xl font-bold">{t.siteName}</p>
-          <p className="mt-3 max-w-md text-sm leading-7 text-teal-50/80">{t.hero.subtitle}</p>
+          <p className="mt-3 max-w-md text-sm leading-7 text-teal-50/80">{t.footer.description}</p>
           <a
             href={WHATSAPP_URL}
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-primary-dark transition hover:bg-teal-50"
@@ -57,10 +57,10 @@ export default function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-5 text-xs text-teal-100/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} {t.siteName}. {t.footer.rights}</p>
           <nav aria-label={ar ? "قانوني" : "Legal"} className="flex items-center gap-4">
-            <Link href="/privacy" className="transition hover:text-amber-200">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center text-sm text-teal-50 transition hover:text-amber-200">
               {t.footer.privacyLabel}
             </Link>
-            <Link href="/terms" className="transition hover:text-amber-200">
+            <Link href="/terms" className="inline-flex min-h-11 items-center text-sm text-teal-50 transition hover:text-amber-200">
               {t.footer.termsLabel}
             </Link>
           </nav>

@@ -4,8 +4,9 @@ import { TERMS_SECTIONS } from "@/features/legal/content";
 
 export const metadata: Metadata = {
   title: "شروط الاستخدام | مُعلِّم",
-  description: "شروط استخدام منصة مُعلِّم للمدارس والمدرسين وأولياء الأمور.",
-  alternates: { canonical: "/terms" },
+  description: "شروط استخدام منصّة مُعلِّم للمدارس والمدرّسين، بما يشمل الرسوم وضمان الاستبدال والمسؤوليات.",
+  alternates: { canonical: "/terms", languages: { ar: "/terms", en: "/terms?lang=en" } },
+  openGraph: { url: "/terms", images: ["/og.jpg"] },
 };
 
 export default function TermsPage() {

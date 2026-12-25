@@ -14,46 +14,45 @@ const translations = {
   ar: {
     siteName: "مُعلِّم",
     nav: {
-      how: "إزاي بنشتغل",
+      how: "كيف نعمل",
       needTeacher: "محتاج مدرس",
       beTeacher: "أنا مدرس",
       faq: "أسئلة شائعة",
-      jobs: "الوظايف",
+      jobs: "الوظائف",
       toggle: "EN",
     },
     hero: {
       badge: "في كل محافظات مصر",
-      title: "المدرس المناسب لمدرستك.. أقرب مما تتخيل",
+      title: "المدرّس المناسب لمدرستك أقرب مما تتوقّع",
       subtitle:
-        "مُعلِّم بيربط المدارس الخاصة والكليات والحضانات بمدرسين مؤهلين في كل المراحل. قولّنا محتاج إيه، وإحنا نرشّحلك الأنسب.",
+        "تربط منصّة مُعلِّم المدارس الخاصة والكليّات والحضانات بمدرّسين مؤهّلين في جميع المراحل. أخبرنا بما تحتاج إليه ونرشّح لك الأنسب.",
       cta1: "محتاج مدرس",
       cta2: "أنا مدرس",
-      s1: "التسجيل مجاني",
-      s2: "بنراجع شهادات كل مدرس",
+      s1: "✓ نراجع شهادات كل مدرّس",
+      s2: "✓ من الحضانة إلى الكلية",
       s3: "من الحضانة للكلية",
       matched: "اتربطوا الأسبوع ده",
-      matchedN: "12 مدرس",
     },
     how: {
-      title: "الموضوع بسيط",
-      subtitle: "خطوتين وخلاص. من غير حساب ومن غير رسوم تسجيل.",
+      title: "كيف تعمل الخدمة",
+      subtitle: "خطوتان فقط، دون إنشاء حساب ودون رسوم تسجيل.",
       steps: [
         {
           n: "01",
-          t: "قولّنا محتاج إيه",
-          d: "المدرسة تنزّل الوظيفة، والمدرس يسجّل بياناته. دقيقتين بالكتير.",
+          t: "أخبرنا باحتياجك",
+          d: "تنشر المدرسة الوظيفة، ويسجّل المدرّس بياناته. لا يستغرق الأمر أكثر من دقيقتين.",
         },
         {
           n: "02",
-          t: "إحنا نرشّحلك الأنسب",
-          d: "بنراجع الطلبات، ونختار أنسب مرشح، ونعرّف الطرفين على بعض.",
+          t: "نرشّح لك الأنسب",
+          d: "نراجع الطلبات، ونختار أنسب مرشّح، ثم نعرّف الطرفين ببعضهما.",
         },
       ],
     },
     needTeacher: {
-      title: "محتاج مدرس؟",
+      title: "اطلب مدرّسًا لمؤسستك",
       subtitle:
-        "لو مدرستك أو كليتك أو حضانتك محتاجة مدرس، اكتبلنا التفاصيل وإحنا هنرشّحلك أنسب الناس.",
+        "إذا كانت مدرستك أو كليّتك أو حضانتك تحتاج مدرّسًا، أرسل لنا التفاصيل وسنرشّح لك أنسب المرشّحين.",
       imageAlt: "مبنى مدرسة",
     },
     beTeacher: {
@@ -67,11 +66,11 @@ const translations = {
       items: [
         [
           "التسجيل بفلوس؟",
-          "التسجيل مجاني بالكامل للمدرسين والمدارس. وبنحصّل رسوم إدارية بسيطة من المدرسة فقط لما التوظيف يتم بنجاح، ومعاها ضمان لمدة شهر: لو المدرس ماكملش، بنرشّحلك بديل من غير أي رسوم إضافية.",
+          "التسجيل مجاني بالكامل للمدرسين والمدارس. إحنا بنحصّل رسوم إدارية بسيطة من المدرسة بس، ولما التوظيف يتم بنجاح. ومعاها ضمان لمدة شهر: لو المدرس ماكملش، بنرشّحلك بديل من غير أي رسوم إضافية.",
         ],
         [
-          "بتغطّوا أنهي محافظات؟",
-          "كل محافظات مصر، وبنبدأ من الأماكن اللي فيها طلب أكتر.",
+          "بتغطّوا أي محافظات؟",
+          "كل محافظات مصر، وبنبدأ بالأماكن اللي فيها طلب أكتر.",
         ],
         [
           "إيه المراحل اللي عندكم؟",
@@ -91,65 +90,66 @@ const translations = {
       next: "التالي",
       back: "رجوع",
       submit: "إرسال",
-      submitting: "ثواني ونبعت...",
+      submitting: "جارٍ الإرسال...",
       step: "خطوة",
       of: "من",
-      successTeacher: "وصلنا ملفك، شكرًا ليك! هنراجعه وننشره خلال 24 ساعة.",
+      successTeacher: "وصلنا ملفك، شكرًا لك! سنراجعه وننشره خلال 24 ساعة.",
       successSchool:
-        "وصلنا طلبك، شكرًا ليكم! هنراجعه وننشره خلال 24 ساعة، وهنكلّمك على واتساب.",
-      error: "حصلت مشكلة وإحنا بنبعت. جرّب تاني، أو كلّمنا على واتساب.",
-      required: "لازم تملا الخانة دي",
+        "وصلنا طلبكم، شكرًا لكم! سنراجعه وننشره خلال 24 ساعة، وسنتواصل معكم عبر واتساب.",
+      error: "حدثت مشكلة أثناء الإرسال. حاول مرة أخرى، أو تواصل معنا عبر واتساب.",
+      required: "هذا الحقل مطلوب",
     },
     teacher: {
       s1t: "يلا نبدأ! اسمك إيه؟",
       fullName: "الاسم بالكامل",
-      phone: "رقم التليفون (واتساب لو أمكن)",
+      phone: "رقم الهاتف (واتساب إن أمكن) *",
       s2t: "بتدرّس إيه؟",
       subjects: "المواد (اختر مادة أو أكثر)",
       stage: "المرحلة التعليمية",
       s3t: "ساكن فين؟",
       city: "المحافظة",
-      district: "المدينة",
-      yearsExperience: "سنين الخبرة",
-      availability: "تقدر تبدأ إمتى؟",
-      s4t: "نفسك في إيه؟ (اختياري)",
-      salaryMin: "أقل راتب مناسب ليك (جنيه)",
-      salaryMax: "الراتب اللي بتطمح له (جنيه)",
-      notes: "عايز تضيف حاجة؟",
+      district: "المنطقة *",
+      yearsExperience: "سنوات الخبرة",
+      availability: "موعد البدء المتاح",
+      s4t: "نفسك في الراتب إيه؟ (اختياري)",
+      salaryMin: "الحد الأدنى للراتب المقبول (جنيه)",
+      salaryMax: "الراتب المستهدف (جنيه)",
+      notes: "ملاحظات إضافية",
     },
     school: {
-      s1t: "عرّفنا على طلبك",
+      s1t: "عرّفنا بطلبك",
       applicantType: "نوع الطلب",
       applicantTypeInst: "مؤسسة تعليمية (مدرسة / كلية / حضانة)",
-      applicantTypeInd: "ولي أمر / طلب مدرس للمنزل",
-      institutionName: "اسم المؤسسة (مدرسة / كلية / حضانة)",
+      applicantTypeInd: "وليّ أمر يطلب مدرّسًا للمنزل",
+      institutionName: "اسم المؤسسة",
       institutionNameInd: "اسم ولي الأمر",
-      schoolType: "نوع المؤسسة (مدرسة خاصة / كلية / حضانة)",
+      schoolType: "نوع المؤسسة",
       city: "المحافظة",
-      district: "المدينة",
+      district: "المنطقة",
       contactPerson: "اسم الشخص المسؤول",
       phone: "رقم التليفون (واتساب لو أمكن)",
       email: "البريد الإلكتروني",
-      s2t: "محتاجين مدرس إيه؟",
-      subject: "المواد",
+      s2t: "ما احتياجكم؟",
+      subject: "المواد (اختر مادة أو أكثر)",
       level: "السنة الدراسية",
       stage: "المرحلة التعليمية",
       location: "العنوان",
-      s3t: "تفاصيل أكتر (اختياري)",
+      s3t: "تفاصيل إضافية (اختياري)",
       salaryMin: "أقل راتب (جنيه)",
       salaryMax: "أعلى راتب (جنيه)",
       requirements: "الشروط المطلوبة",
       notes: "ملاحظات",
     },
     footer: {
-      contact: "تواصل معانا",
+      contact: "تواصل معنا",
+      description: "منصّة تربط المدارس الخاصة والكليّات والحضانات بمدرّسين مؤهّلين في مصر. التسجيل مجاني للمدرّسين.",
       legal: "معلومات قانونية",
       privacyLabel: "الخصوصية",
       termsLabel: "الشروط",
       rights: "جميع الحقوق محفوظة.",
     },
     stages: ["حضانة", "ابتدائي", "إعدادي", "ثانوي", "كلية"],
-    availability: ["على طول", "خلال شهر", "خلال 3 شهور"],
+    availability: ["فورًا", "خلال شهر", "خلال ثلاثة أشهر"],
   },
   en: {
     siteName: "Muallem",
@@ -172,7 +172,6 @@ const translations = {
       s2: "Every teacher verified",
       s3: "Nursery to college",
       matched: "Matched this week",
-      matchedN: "12 teachers",
     },
     how: {
       title: "Simple by design",
@@ -285,6 +284,7 @@ const translations = {
     },
     footer: {
       contact: "Contact",
+      description: "A platform connecting private schools, colleges and nurseries with qualified teachers in Egypt. Registration is free for teachers.",
       legal: "Legal",
       privacyLabel: "Privacy",
       termsLabel: "Terms",
@@ -305,7 +305,9 @@ const LanguageContext = createContext<Ctx | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("ar");
   useEffect(() => {
-    const saved = (localStorage.getItem("lang") as Lang) || "ar";
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("lang");
+    const saved = fromUrl === "en" || fromUrl === "ar" ? (fromUrl as Lang) : (localStorage.getItem("lang") as Lang) || "ar";
     setLangState(saved);
   }, []);
   useEffect(() => {
@@ -313,7 +315,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
-  const setLang = (l: Lang) => setLangState(l);
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", l);
+      window.history.replaceState({}, "", url);
+    }
+  };
   return (
     <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>

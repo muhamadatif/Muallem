@@ -83,7 +83,7 @@ export default function StepSchoolInfo({ form }: Props) {
         <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="school-schoolName">{isInstitution ? tr.institutionName : (tr.institutionNameInd || (lang === "ar" ? "اسم ولي الأمر" : "Parent's full name"))} *</label>
         <input
           id="school-schoolName" {...register("schoolName")}
-          placeholder={isInstitution ? (lang === "ar" ? "مدرسة النور / كلية..." : "Al-Noor School / College...") : (lang === "ar" ? "الاسم بالكامل" : "Full name")}
+          placeholder={isInstitution ? (lang === "ar" ? "مثال: مدرسة النور الدولية" : "e.g. Al-Noor International School") : (lang === "ar" ? "الاسم الكامل" : "Full name")}
           className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.schoolName && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
@@ -125,7 +125,7 @@ export default function StepSchoolInfo({ form }: Props) {
               onBlur={field.onBlur}
               options={cities}
               disabled={!governorate}
-              placeholder={lang === "ar" ? "اختر المدينة" : "Choose city"}
+              placeholder={lang === "ar" ? "اختر المنطقة" : "Choose area"}
               invalid={!!errors.district}
             />
           )}

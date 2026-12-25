@@ -1,20 +1,17 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
-import { normalizeSubjectText, SUBJECT_KEYS } from "@/lib/subjects";
+import { SUBJECT_KEYS } from "@/lib/subjects";
 import { REQUEST_STAGE_KEYS } from "@/lib/stages";
 
 const text = (max: number) => z.string().trim().max(max);
 const required = (max: number) => z.string().trim().min(1).max(max);
 const optional = (max: number) => z.union([text(max), z.literal("")]).optional().nullable();
 const money = z.union([z.string().regex(/^\d{0,9}$/), z.number().int().nonnegative()]).optional().nullable();
-const phone = z.string().trim().min(7).max(20).regex(/^[+\d\s()-]+$/);
+const phone = z.string().trim().transform((v) => v.replace(/\\s+/g, "")).pipe(z.string().regex(/^(01[0125]\\d{8}|\\+?201[0125]\\d{8})$/));
 const email = z.union([z.string().trim().email().max(120), z.literal("")]).optional().nullable();
 
 const subjectKey = z.enum(SUBJECT_KEYS);
-const subjectsList = z.preprocess(
-  (value) => (typeof value === "string" ? normalizeSubjectText(value) : value),
-  z.array(subjectKey).min(1).max(SUBJECT_KEYS.length),
-);
+const subjectsList = z.array(subjectKey).min(1).max(SUBJECT_KEYS.length);
 
 export const teacherSubmitSchema = z.object({
   fullName: required(120),
@@ -36,7 +33,7 @@ export const vacancySubmitSchema = z
   .object({
     applicantType: z.enum(["institution", "individual"]).optional().nullable(),
     schoolName: required(150),
-    schoolType: optional(60),
+    schoolType: required(60),
     city: required(100),
     district: required(100),
     contactPerson: optional(120),
@@ -47,9 +44,12 @@ export const vacancySubmitSchema = z
     level: optional(50),
     educationStage: z.array(z.enum(REQUEST_STAGE_KEYS)).min(1).max(REQUEST_STAGE_KEYS.length),
     location: required(200),
+    description: optional(4000),
+    requirements: optional(1000),
+    workingHours: optional(120),
+    startDate: optional(40),
     salaryMin: money,
     salaryMax: money,
-    requirements: optional(1000),
   })
   .superRefine((value, ctx) => {
     if (value.subject.includes("other") && !value.subjectOther) {

@@ -74,7 +74,7 @@ export default function MultiSelect({
     top: 0,
     left: 0,
     width: 0,
-    maxHeight: 320,
+    maxHeight: 272,
   });
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -106,7 +106,7 @@ export default function MultiSelect({
     const spaceAbove = rect.top - headerH;
     const openUp = spaceBelow < 320 && spaceAbove > spaceBelow;
     const searchRowHeight = 56;
-    const maxHeight = Math.max(160, Math.min(380, (openUp ? spaceAbove : spaceBelow) - searchRowHeight));
+    const maxHeight = Math.max(160, Math.min(272, (openUp ? spaceAbove : spaceBelow) - searchRowHeight));
     setPlacement(openUp ? "up" : "down");
     setListStyle(
       openUp
@@ -230,6 +230,15 @@ export default function MultiSelect({
                 {clearLabel}
               </button>
             )}
+            <button
+              type="button"
+              aria-label="Close"
+              onPointerDown={(e) => e.preventDefault()}
+              onClick={() => close()}
+              className="shrink-0 rounded-lg px-2 py-1 text-lg leading-none text-muted-foreground hover:bg-muted"
+            >
+              ×
+            </button>
           </div>
           <ul
             ref={listRef}
@@ -237,7 +246,7 @@ export default function MultiSelect({
             role="listbox"
             aria-multiselectable="true"
             style={{ maxHeight: listStyle.maxHeight }}
-            className="min-h-0 overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="min-h-0 overflow-y-auto overscroll-contain p-1.5"
           >
             {filtered.length === 0 ? (
               <li className="px-3 py-4 text-center text-sm text-muted-foreground">

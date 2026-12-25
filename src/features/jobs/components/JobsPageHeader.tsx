@@ -13,6 +13,9 @@ export default function JobsPageHeader() {
           ? "مدارس وكليات وحضانات بتدور على مدرسين دلوقتي. اختار المادة والمرحلة والمحافظة اللي تناسبك."
           : "Schools, colleges and nurseries hiring teachers right now. Filter by subject, stage and governorate."}
       </p>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {ar ? "مش بنعرض أسماء المؤسسات في الإعلانات." : "We don't show institution names in job ads."}
+      </p>
     </header>
   );
 }

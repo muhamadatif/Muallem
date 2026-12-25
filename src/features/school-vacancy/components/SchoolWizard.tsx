@@ -1,7 +1,9 @@
 ﻿"use client";
 
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { useLang } from "@/lib/i18n";
+import ProofStrip from "@/components/ProofStrip";
 import { useSchoolVacancy } from "../hooks/useSchoolVacancy";
 import StepSchoolInfo from "./steps/StepSchoolInfo";
 import StepVacancy from "./steps/StepVacancy";
@@ -65,18 +67,30 @@ export default function SchoolWizard() {
 
         {error && <p className="mt-3 text-sm text-destructive">{w.error}</p>}
 
-        <div className="mt-6 flex items-center justify-between gap-3">
+        <ProofStrip />
+        <p className="mt-4 text-center text-xs text-muted-foreground">
+          {lang === "ar" ? "بإرسالك الطلب، أنت موافق على " : "By submitting, you agree to the "}
+          <Link href="/privacy" className="font-semibold text-primary hover:underline">
+            {lang === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
+          </Link>
+          {lang === "ar" ? " و " : " and "}
+          <Link href="/terms" className="font-semibold text-primary hover:underline">
+            {lang === "ar" ? "الشروط" : "Terms"}
+          </Link>
+          .
+        </p>
+        <div className={`mt-6 flex items-center justify-between gap-3 ${lang === "ar" ? "flex-row-reverse" : ""}`}>
           <button type="button" onClick={back} disabled={step === 0}
             className="rounded-full border border-border px-5 min-h-11 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted disabled:opacity-40">
             {w.back}
           </button>
           <button type="submit" disabled={isSubmitting}
-            className="rounded-full bg-amber-700 px-6 min-h-11 py-2.5 text-sm font-semibold text-white shadow-md shadow-accent/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] disabled:opacity-60">
+            className="rounded-full bg-primary-dark px-6 min-h-11 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] disabled:opacity-60">
             {isSubmitting ? w.submitting : step === STEPS.length - 1 ? w.submit : w.next}
           </button>
         </div>
       </form>
-      <p className="mt-4 text-center text-xs text-muted-foreground">{lang === "ar" ? "تحتاج مساعدة؟" : "Need help?"} <a href="https://wa.me/201024988972" className="inline-flex min-h-11 items-center px-1 text-primary hover:underline">WhatsApp</a></p>
+      <p className="mt-4 text-center text-xs text-muted-foreground">{lang === "ar" ? "تحتاج مساعدة؟ واتساب" : "Need help? WhatsApp"} <a href="https://wa.me/201024988972" className="inline-flex min-h-11 items-center px-1 text-primary hover:underline">WhatsApp</a></p>
     </div>
   );
 }

@@ -20,6 +20,7 @@ export const useTeacherRegistration = () => {
     defaultValues: {
       fullName: "",
       phone: "",
+      email: "",
       subjects: [],
       educationStage: "",
       city: "",
@@ -42,7 +43,18 @@ export const useTeacherRegistration = () => {
     const keys = TEACHER_STEP_KEYS[step];
     if (keys && keys.length > 0) {
       const isValid = await form.trigger(keys as any);
-      if (!isValid) return;
+      if (!isValid) {
+        const firstInvalid = (keys as string[]).find((key) => form.formState.errors[key as keyof TeacherFormValues]);
+        if (firstInvalid) {
+          const el = document.getElementById(`teacher-${firstInvalid}`);
+          if (el) {
+            const top = el.getBoundingClientRect().top + window.scrollY - 88;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+            if (el instanceof HTMLElement) el.focus();
+          }
+        }
+        return;
+      }
     }
     if (step < TEACHER_STEP_KEYS.length - 1) {
       setStep((s) => s + 1);

@@ -9,7 +9,7 @@ type Props = {
 };
 
 export default function StepDetails({ form }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const tr = t.school;
   const { register } = form;
 
@@ -22,7 +22,8 @@ export default function StepDetails({ form }: Props) {
             type="number"
             id="school-salaryMin" {...register("salaryMin")}
             placeholder="10000"
-            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            dir="ltr"
+            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
         <div>
@@ -31,20 +32,19 @@ export default function StepDetails({ form }: Props) {
             type="number"
             id="school-salaryMax" {...register("salaryMax")}
             placeholder="15000"
-            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            dir="ltr"
+            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
+      <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="school-notes">
+        {lang === "ar" ? "ملاحظات" : "Notes"}
+      </label>
       <textarea
-        {...register("requirements")}
-        rows={3}
-        placeholder={tr.requirements}
-        className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-      />
-      <textarea
+        id="school-notes"
         {...register("notes")}
         rows={2}
-        placeholder={tr.notes}
+        placeholder={lang === "ar" ? "أي تفاصيل أخرى" : "Any other details"}
         className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
       />
     </div>

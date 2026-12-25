@@ -40,7 +40,7 @@ export default function StepSubjects({ form }: Props) {
             />
           )}
         />
-        {errors.subjects && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
+        {errors.subjects && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "اختر مادة واحدة على الأقل" : "Select at least one subject"}</p>}
       </div>
       <div>
         <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="teacher-educationStage">{tr.stage} *</label>
@@ -59,7 +59,7 @@ export default function StepSubjects({ form }: Props) {
             />
           )}
         />
-        {errors.educationStage && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
+        {errors.educationStage && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "اختر المرحلة" : "Choose a stage"}</p>}
       </div>
     </div>
   );

@@ -62,7 +62,7 @@ export default function Header() {
 
   const links = [
     { href: "/#how", label: t.nav.how },
-    { href: "/#jobs", label: t.nav.jobs },
+    { href: "/jobs", label: t.nav.jobs },
     { href: "/teachers", label: t.nav.beTeacher },
     { href: "/schools", label: t.nav.needTeacher },
     { href: "/#faq", label: t.nav.faq },
@@ -91,18 +91,18 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-full px-3 py-1.5 transition ${isActive(l.href) ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:text-primary"}`}
+              className={`inline-flex min-h-11 items-center rounded-full px-3 py-1.5 transition ${isActive(l.href) ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:text-primary"}`}
             >
               {l.label}
             </Link>
           ))}
           <button
             onClick={toggleLang}
-            className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-muted"
+            className="inline-flex min-h-11 items-center rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-muted"
           >
             {t.nav.toggle}
           </button>
-          <Link href="/schools" className="rounded-full bg-primary-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-foreground">
+          <Link href="/schools" className="inline-flex min-h-11 items-center rounded-full bg-primary-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-foreground">
             {lang === "ar" ? "ابدأ" : "Start"}
           </Link>
         </nav>

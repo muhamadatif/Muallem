@@ -11,10 +11,16 @@ export type PublicJob = {
   id: string;
   open: boolean;
   subject: Bilingual;
+  subjectRaw: string;
   stage: Bilingual;
   institution: Bilingual;
   governorate: Bilingual;
   district: Bilingual | null;
+  level: string | null;
+  description: string | null;
+  requirements: string | null;
+  workingHours: string | null;
+  startDate: string | null;
   salaryMin: number | null;
   salaryMax: number | null;
   postedAt: string;
@@ -26,7 +32,12 @@ const JOB_SELECT = {
   id: true,
   status: true,
   subject: true,
+  level: true,
   educationStage: true,
+  description: true,
+  requirements: true,
+  workingHours: true,
+  startDate: true,
   salaryMin: true,
   salaryMax: true,
   createdAt: true,
@@ -39,7 +50,7 @@ const INSTITUTION_CATEGORIES: [RegExp, Bilingual][] = [
   [/حضان|nursery|kindergarten|preschool/i, { ar: "حضانة", en: "Nursery" }],
   [/دولي|international/i, { ar: "دولية", en: "International" }],
   [/لغ|language/i, { ar: "لغات", en: "Language" }],
-  [/خاص|private/i, { ar: "خاصة", en: "Private" }],
+  [/خاص|private/i, { ar: "مدرسة خاصة", en: "Private School" }],
 ];
 
 const institutionOf = (type: string): Bilingual =>
@@ -52,7 +63,7 @@ const institutionOf = (type: string): Bilingual =>
 const localizePlace = (value: string | null): Bilingual | null => {
   if (!value) return null;
   const governorateIndex = governoratesAr.indexOf(value);
-  if (value === "أخرى" || value === "Other") return { ar: "أخرى", en: "Other" };
+  if (value === "أخرى" || value === "Other") return { ar: "منطقة أخرى", en: "Other area" };
   if (governorateIndex >= 0) return { ar: value, en: governoratesEn[governorateIndex] };
   const englishIndex = governoratesEn.indexOf(value);
   if (englishIndex >= 0) return { ar: governoratesAr[englishIndex], en: value };
@@ -78,10 +89,16 @@ const toPublicJob = (row: JobRow): PublicJob => ({
   id: row.id,
   open: row.status === "Open",
   subject: { ar: formatSubjects(row.subject, "ar"), en: formatSubjects(row.subject, "en") },
+  subjectRaw: row.subject,
   stage: { ar: formatStages(row.educationStage, "ar"), en: formatStages(row.educationStage, "en") },
   institution: institutionOf(row.school.type),
   governorate: localizePlace(row.school.city) ?? { ar: row.school.city, en: row.school.city },
   district: localizePlace(row.school.district),
+  level: row.level,
+  description: row.description,
+  requirements: row.requirements,
+  workingHours: row.workingHours,
+  startDate: row.startDate ? row.startDate.toISOString() : null,
   salaryMin: row.salaryMin,
   salaryMax: row.salaryMax,
   postedAt: row.createdAt.toISOString(),
