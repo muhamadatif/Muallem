@@ -40,16 +40,36 @@ const LEVEL_LABELS_AR: Record<string, string> = {
 const STAGE_SYNONYMS: Record<string, string> = {
   "جميع المراحل": "all",
   "كل المراحل": "all",
+  "all stages": "all",
   "المرحلة غير محددة": "unspecified",
   "غير محدد": "unspecified",
-  "all stages": "all",
   "not specified": "unspecified",
+  "حضانة": "nursery",
+  "kg": "nursery",
+  "eyfs": "nursery",
+  "kg / eyfs": "nursery",
+  "حضانة / eyfs": "nursery",
+  "ابتدائي": "primary",
+  "primary": "primary",
+  "إعدادي": "prep",
+  "preparatory": "prep",
+  "prep": "prep",
+  "ثانوي": "secondary",
+  "secondary": "secondary",
 };
 
 export const sameStage = (levelText: string, stageText: string): boolean => {
-  const normalize = (value: string) =>
-    STAGE_SYNONYMS[value.trim().toLowerCase()] ?? value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-  return normalize(levelText) === normalize(stageText);
+  const normalizeToken = (value: string) => {
+    const cleaned = value.replace(/\([^)]*\)/g, "").trim().toLowerCase();
+    return STAGE_SYNONYMS[cleaned] ?? cleaned.replace(/[^\p{L}\p{N}]+/gu, "");
+  };
+  const toSet = (value: string) =>
+    new Set(value.split(/[\/,،]/).map(normalizeToken).filter(Boolean));
+  const a = toSet(levelText);
+  const b = toSet(stageText);
+  if (a.size === 0 || b.size === 0) return false;
+  const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+  return [...small].every((token) => large.has(token));
 };
 
 export const levelLabel = (level: string | null, lang: Lang): string | null => {

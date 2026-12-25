@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import type { PublicJob } from "../server/jobs.queries";
-import { jobSubjectTitle, pick, postedText, salaryText } from "../lib/format";
+import { jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
 
 export default function JobDetail({ job }: { job: PublicJob }) {
   const { lang } = useLang();
@@ -13,7 +13,7 @@ export default function JobDetail({ job }: { job: PublicJob }) {
     { label: ar ? "نوع المؤسسة" : "Institution", value: pick(job.institution, lang) },
     { label: ar ? "المحافظة" : "Governorate", value: pick(job.governorate, lang) },
     { label: ar ? "المنطقة" : "Area", value: job.district ? pick(job.district, lang) : ar ? "غير محددة" : "Not specified" },
-    { label: ar ? "المرحلة الدراسية" : "Stage", value: pick(job.stage, lang) },
+    { label: ar ? "المرحلة الدراسية" : "Stage", value: levelLabel(job.level, lang) ?? pick(job.stage, lang) },
     { label: ar ? "الراتب" : "Salary", value: salaryText(job.salaryMin, job.salaryMax, lang, true) },
     { label: ar ? "تاريخ النشر" : "Posted", value: postedText(job.postedAt, lang) },
   ];
