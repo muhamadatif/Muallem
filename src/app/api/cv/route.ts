@@ -29,5 +29,5 @@ export async function POST(req: Request) {
     addRandomSuffix: false,
   });
 
-  return NextResponse.json({ pathname: blob.pathname, url: blob.url });
+  return NextResponse.json({ pathname: blob.pathname });
 }

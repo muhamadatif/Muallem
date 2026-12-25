@@ -78,6 +78,7 @@ export default function StepPersonal({ form }: Props) {
         {cvUrl && !uploading && (
           <p className="mt-1 text-xs text-emerald-700">{lang === "ar" ? "تم رفع السيرة الذاتية." : "CV uploaded."}</p>
         )}
+        <input type="hidden" {...register("cvUrl")} />
         <p className="mt-1 text-xs text-muted-foreground">
           {lang === "ar" ? "أو أرسلها على واتساب: +20 102 498 8972" : "Or send it on WhatsApp: +20 102 498 8972"}
         </p>

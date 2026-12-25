@@ -42,16 +42,20 @@ export default function TeacherWizard() {
 
   if (done) {
     const applied = !!vacancyId && !!vacancyTitle;
+    const hasCv = !!form.getValues("cvUrl");
+    const successText = applied
+      ? lang === "ar"
+        ? `وصلنا تقديمك على وظيفة «${vacancyTitle}»${vacancyArea ? ` في ${vacancyArea}` : ""}${hasCv ? " مع السيرة الذاتية" : ""}. شكرًا ليك! هنراجعه ونربطك خلال 24 ساعة.`
+        : `We received your application for “${vacancyTitle}”${vacancyArea ? ` in ${vacancyArea}` : ""}${hasCv ? " with your CV" : ""}. Thanks! We'll review it and get back to you within 24 hours.`
+      : hasCv
+        ? lang === "ar"
+          ? `${w.successTeacher} تم حفظ سيرتك الذاتية.`
+          : `${w.successTeacher} Your CV was saved.`
+        : w.successTeacher;
     return (
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card rounded-2xl p-8 text-center">
         <SuccessCheck />
-        <p className="text-lg font-semibold">
-          {applied
-            ? lang === "ar"
-              ? `وصلنا تقديمك على وظيفة «${vacancyTitle}»${vacancyArea ? ` في ${vacancyArea}` : ""}. شكرًا ليك! هنراجعه ونربطك خلال 24 ساعة.`
-              : `We received your application for “${vacancyTitle}”${vacancyArea ? ` in ${vacancyArea}` : ""}. Thanks! We'll review it and get back to you within 24 hours.`
-            : w.successTeacher}
-        </p>
+        <p className="text-lg font-semibold">{successText}</p>
       </motion.div>
     );
   }

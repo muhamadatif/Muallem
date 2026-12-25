@@ -27,6 +27,7 @@ export async function POST(req: Request) {
       salaryMin: b.salaryMin ? parseInt(String(b.salaryMin)) : null,
       salaryMax: b.salaryMax ? parseInt(String(b.salaryMax)) : null,
       availability: b.availability || "Immediate",
+      cvUrl: b.cvUrl || null,
       verified: false,
     },
   });
