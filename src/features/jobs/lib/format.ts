@@ -74,8 +74,9 @@ export const sameStage = (levelText: string, stageText: string): boolean => {
 
 export const levelLabel = (level: string | null, lang: Lang): string | null => {
   if (!level) return null;
-  if (lang !== "ar") return level;
-  return LEVEL_LABELS_AR[level] ?? null;
+  const trimmed = level.trim();
+  if (lang !== "ar") return trimmed;
+  return LEVEL_LABELS_AR[trimmed] ?? null;
 };
 
 const ROLE_NOUNS: Record<string, string> = {

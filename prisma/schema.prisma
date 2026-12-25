@@ -38,8 +38,11 @@ model School {
   phone         String
   email         String?
   verified      Boolean   @default(false)
+  freeHireUsed  Boolean   @default(false)
+  freeHireDate  DateTime?
   createdAt     DateTime  @default(now())
   vacancies     Vacancy[]
+  testimonials  Testimonial[]
 }
 
 model Vacancy {
@@ -59,19 +62,41 @@ model Vacancy {
   status          String   @default("Open")
   createdAt       DateTime @default(now())
   matches         Match[]
+  testimonials    Testimonial[]
 }
 model Match {
-  id         String   @id @default(cuid())
-  teacherId  String
-  teacher    Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
-  vacancyId  String
-  vacancy    Vacancy  @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
-  score      Int      @default(0)
-  status     String   @default("Proposed")
-  fee        Int?
-  createdAt  DateTime @default(now())
+  id          String   @id @default(cuid())
+  teacherId   String
+  teacher     Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  vacancyId   String
+  vacancy     Vacancy  @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
+  score       Int      @default(0)
+  status      String   @default("Proposed")
+  fee         Int?
+  hiredAt     DateTime?
+  reviewToken String?  @unique
+  createdAt   DateTime @default(now())
+  testimonials Testimonial[]
 
   @@unique([teacherId, vacancyId])
+}
+
+model Testimonial {
+  id               String   @id @default(cuid())
+  matchId          String
+  match            Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  requestId        String
+  request          Vacancy  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  institutionId    String
+  institution      School   @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  rating           Int
+  body             String
+  displayName      String?
+  consentToPublish Boolean  @default(false)
+  status           String   @default("pending")
+  token            String   @unique
+  createdAt        DateTime @default(now())
+  publishedAt      DateTime?
 }
 
 model CollectedRecord {
