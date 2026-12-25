@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
-import ProofStrip from "@/components/ProofStrip";
 import type { PublicJob } from "../server/jobs.queries";
 import { pick, postedText, salaryText } from "../lib/format";
 
@@ -76,8 +75,7 @@ export default function JobDetail({ job }: { job: PublicJob }) {
       </section>
 
       <div className="mt-8 rounded-3xl bg-primary-dark p-6 text-white">
-        <ProofStrip dark />
-        <p className="mt-4 text-sm font-semibold text-white">
+        <p className="text-sm font-semibold text-white">
           {ar ? "بنراجع طلبك وهنكلّمك خلال 24 ساعة." : "We review your application and contact you within 24 hours."}
         </p>
         <p className="mt-2 text-xs text-teal-50/80">
@@ -90,7 +88,7 @@ export default function JobDetail({ job }: { job: PublicJob }) {
         </p>
         {job.open ? (
           <Link
-            href={`/teachers?vacancy=${job.id}`}
+            href={`/teachers?job=${job.id}`}
             className="mt-5 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-semibold text-primary-dark transition hover:bg-teal-50"
           >
             {ar ? "قدّم على الوظيفة" : "Apply for this job"}

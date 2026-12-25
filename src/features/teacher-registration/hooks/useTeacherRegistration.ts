@@ -12,7 +12,7 @@ export const useTeacherRegistration = () => {
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
   const searchParams = useSearchParams();
-  const vacancyId = searchParams.get("vacancy") ?? "";
+  const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy") ?? "";
 
   const form = useForm<TeacherFormValues>({
     resolver: zodResolver(teacherSchema),

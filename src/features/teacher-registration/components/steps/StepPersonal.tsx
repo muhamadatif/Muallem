@@ -62,7 +62,7 @@ export default function StepPersonal({ form }: Props) {
           id="teacher-phone" {...register("phone")}
           placeholder="+20 10X XXX XXXX"
           dir="ltr"
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.phone && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "أدخل رقم هاتف صحيح، مثل 01012345678" : "Enter a valid phone number, e.g. 01012345678"}</p>}
       </div>
@@ -72,7 +72,7 @@ export default function StepPersonal({ form }: Props) {
           id="teacher-email" {...register("email")}
           type="email"
           dir="ltr"
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div>
@@ -113,7 +113,8 @@ export default function StepPersonal({ form }: Props) {
         )}
         <input type="hidden" {...register("cvUrl")} />
         <p className="mt-1 text-xs text-muted-foreground">
-          {lang === "ar" ? "أو أرسلها على واتساب: +20 102 498 8972" : "Or send it on WhatsApp: +20 102 498 8972"}
+          {lang === "ar" ? "أو أرسلها على واتساب: " : "Or send it on WhatsApp: "}
+          <span dir="ltr" className="inline-block">+20 102 498 8972</span>
         </p>
       </div>
     </div>

@@ -23,7 +23,7 @@ export default function StepPreferences({ form }: Props) {
             id="teacher-salaryMin" {...register("salaryMin")}
             placeholder="8000"
             dir="ltr"
-            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
         <div>
@@ -33,7 +33,7 @@ export default function StepPreferences({ form }: Props) {
             id="teacher-salaryMax" {...register("salaryMax")}
             placeholder="12000"
             dir="ltr"
-            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-left text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>

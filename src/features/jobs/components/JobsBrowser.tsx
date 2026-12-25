@@ -8,7 +8,8 @@ import { useLang } from "@/lib/i18n";
 import { REQUEST_STAGES } from "@/lib/stages";
 import { subjectOptions } from "@/lib/subjects";
 import type { JobFilters, PublicJob } from "../server/jobs.queries";
-import { jobSubjectTitle, pick, postedText, salaryText } from "../lib/format";
+import { jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
+import JobCard from "./JobCard";
 
 type Props = { jobs: PublicJob[]; total: number; filters: Omit<JobFilters, "page"> };
 
@@ -86,29 +87,7 @@ export default function JobsBrowser({ jobs, total, filters }: Props) {
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
           {jobs.map((job) => (
-            <li key={job.id}>
-              <Link
-                href={`/jobs/${job.id}`}
-                className="flex h-full flex-col gap-3 rounded-3xl border border-white/70 bg-white/80 p-6 shadow-lg shadow-primary/5 backdrop-blur-md transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-lg font-bold text-foreground">{jobSubjectTitle(job.subjectRaw, lang)}</h2>
-                  <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark">
-                    {pick(job.institution, lang)}
-                  </span>
-                </div>
-                <p className="text-sm text-muted-foreground">{pick(job.stage, lang)}</p>
-              {job.level && <p className="text-xs text-muted-foreground">{ar ? "المستوى" : "Level"}: {job.level}</p>}
-                <p className="text-sm text-muted-foreground">
-                  {pick(job.governorate, lang)}
-                  {job.district ? ` · ${pick(job.district, lang)}` : ""}
-                </p>
-                <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-sm">
-                  <span className="font-semibold text-primary-dark">{salaryText(job.salaryMin, job.salaryMax, lang)}</span>
-                  <span className="text-xs text-muted-foreground">{postedText(job.postedAt, lang)}</span>
-                </div>
-              </Link>
-            </li>
+            <JobCard key={job.id} job={job} />
           ))}
         </ul>
       )}

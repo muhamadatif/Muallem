@@ -139,7 +139,7 @@ export default function StepVacancy({ form }: Props) {
           id="school-phone" {...register("phone")}
           placeholder="+20 1XX XXX XXXX"
           dir="ltr"
-          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-left text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-right text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.phone && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "أدخل رقم هاتف صحيح، مثل 01012345678" : "Enter a valid phone number, e.g. 01012345678"}</p>}
       </div>
@@ -150,7 +150,7 @@ export default function StepVacancy({ form }: Props) {
           id="school-email" {...register("email")}
           placeholder="email@example.com"
           dir="ltr"
-          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-left text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-right text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
     </div>

@@ -9,7 +9,7 @@ export const schoolStep1Schema = z.object({
   city: z.string().min(1, "required"),
   district: z.string().min(1, "required"),
   contactPerson: z.string().optional(),
-  phone: z.string().trim().transform((v) => v.replace(/\\s+/g, "")).pipe(z.string().regex(/^(01[0125]\\d{8}|\\+?201[0125]\\d{8})$/, "invalid")),
+  phone: z.string().trim().transform((v) => v.replace(/\s+/g, "")).pipe(z.string().regex(/^(01[0125]\d{8}|\+?201[0125]\d{8})$/, "invalid")),
   email: z.string().optional(),
 });
 

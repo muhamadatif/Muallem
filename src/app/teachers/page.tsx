@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ApplyNotice from "@/features/jobs/components/ApplyNotice";
 import BeTeacherSection from "@/features/landing/components/sections/BeTeacherSection";
+import { getPublicJob } from "@/features/jobs/server/jobs.queries";
 
 const TITLE = "سجّل كمدرّس مجانًا وقدّم على وظائف التدريس | مُعلِّم";
 const DESCRIPTION = "سجّل ملفك كمدرّس مجانًا وقدّم على وظائف التدريس في المدارس والكليّات والحضانات التي تناسب مادتك ومرحلتك. لا رسوم على المدرّسين.";
@@ -17,13 +18,15 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function TeachersPage({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
-  const raw = Array.isArray(sp.vacancy) ? sp.vacancy[0] : sp.vacancy;
-  const vacancyId = raw && /^[a-z0-9]{8,40}$/i.test(raw) ? raw : null;
+  const rawJob = Array.isArray(sp.job) ? sp.job[0] : sp.job;
+  const rawVacancy = Array.isArray(sp.vacancy) ? sp.vacancy[0] : sp.vacancy;
+  const jobId = rawJob && /^[a-z0-9]{8,40}$/i.test(rawJob) ? rawJob : rawVacancy && /^[a-z0-9]{8,40}$/i.test(rawVacancy) ? rawVacancy : null;
+  const job = jobId ? await getPublicJob(jobId) : null;
 
   return (
     <>
-      {vacancyId && <ApplyNotice vacancyId={vacancyId} />}
-      <BeTeacherSection />
+      {jobId && <ApplyNotice vacancyId={jobId} job={job} />}
+      <BeTeacherSection job={job} />
     </>
   );
 }

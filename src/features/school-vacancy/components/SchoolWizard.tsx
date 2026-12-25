@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
-import ProofStrip from "@/components/ProofStrip";
 import { useSchoolVacancy } from "../hooks/useSchoolVacancy";
 import StepSchoolInfo from "./steps/StepSchoolInfo";
 import StepVacancy from "./steps/StepVacancy";
@@ -67,7 +66,6 @@ export default function SchoolWizard() {
 
         {error && <p className="mt-3 text-sm text-destructive">{w.error}</p>}
 
-        <ProofStrip />
         <p className="mt-4 text-center text-xs text-muted-foreground">
           {lang === "ar" ? "بإرسالك الطلب، أنت موافق على " : "By submitting, you agree to the "}
           <Link href="/privacy" className="font-semibold text-primary hover:underline">

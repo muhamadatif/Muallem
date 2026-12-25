@@ -20,6 +20,29 @@ export const salaryText = (min: number | null, max: number | null, lang: Lang, d
 export const postedText = (iso: string, lang: Lang) =>
   new Date(iso).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" });
 
+const LEVEL_LABELS_AR: Record<string, string> = {
+  "Secondary": "ثانوي",
+  "Preparatory / secondary": "إعدادي / ثانوي",
+  "Whole school": "جميع المراحل",
+  "Not stated": "غير محدد",
+  "Primary": "ابتدائي",
+  "Primary (grades 4-6)": "ابتدائي (صفوف 4-6)",
+  "Primary (key stage 1)": "ابتدائي (المرحلة 1)",
+  "Primary (PYP)": "ابتدائي (PYP)",
+  "KG / EYFS": "حضانة / EYFS",
+  "Primary / preparatory": "ابتدائي / إعدادي",
+  "Secondary (MYP)": "ثانوي (MYP)",
+  "Secondary (MYP/DP)": "ثانوي (MYP/DP)",
+  "Primary (MYP)": "ابتدائي (MYP)",
+  "Primary (upper primary)": "ابتدائي (المرحلة العليا)",
+};
+
+export const levelLabel = (level: string | null, lang: Lang): string | null => {
+  if (!level) return null;
+  if (lang !== "ar") return level;
+  return LEVEL_LABELS_AR[level] ?? null;
+};
+
 const ROLE_NOUNS: Record<string, string> = {
   arabic: "لغة عربية",
   english: "لغة إنجليزية",
