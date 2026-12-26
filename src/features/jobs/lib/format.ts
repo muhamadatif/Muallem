@@ -140,6 +140,8 @@ const ROLE_NOUNS: Record<string, string> = {
   other: "أخرى",
 };
 
+const ROLE_WORDS = new Set(["مدرس", "مدرّس", "معلم", "teacher"]);
+
 export const jobSubjectTitle = (raw: string | null | undefined, lang: Lang) => {
   const keys = decodeSubjects(raw);
   if (lang !== "ar") return formatSubjects(raw, lang);
@@ -148,5 +150,21 @@ export const jobSubjectTitle = (raw: string | null | undefined, lang: Lang) => {
     if (key.startsWith("custom:")) return key.slice("custom:".length);
     return ROLE_NOUNS[key] ?? subjectLabel(key, "ar");
   });
-  return `مدرّس ${nouns.join(" و ")}`;
+  const filtered = nouns.map((n) => n.trim()).filter((n) => n && !ROLE_WORDS.has(n));
+  if (filtered.length === 0) return "مدرّس";
+  return `مدرّس ${filtered.join(" و ")}`;
+};
+
+/** Full heading phrase shared by job page, job card, browser title and og:title. */
+export const jobHeading = (raw: string | null | undefined, lang: Lang) => {
+  const subject = jobSubjectTitle(raw, lang);
+  if (lang !== "ar") return `Teacher needed: ${subject}`;
+  return `مطلوب ${subject}`;
+};
+
+/** Just the subject noun(s) without the role word, for composing titles with stage/area. */
+export const jobSubjectNoun = (raw: string | null | undefined, lang: Lang) => {
+  const title = jobSubjectTitle(raw, lang);
+  if (lang !== "ar") return title;
+  return title.replace(/^مدرّس\s*/, "").trim();
 };

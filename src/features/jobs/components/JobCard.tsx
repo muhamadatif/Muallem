@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import type { PublicJob } from "../server/jobs.queries";
-import { jobSubjectTitle, levelLabel, pick, postedText, sameStage, salaryText } from "../lib/format";
+import { jobHeading, jobSubjectTitle, levelLabel, pick, postedText, sameStage, salaryText } from "../lib/format";
 
 const Icon = ({ d }: { d: string }) => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-primary/70" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -27,7 +27,7 @@ export default function JobCard({ job }: { job: PublicJob }) {
       >
         <div className="flex items-start justify-between gap-3">
           <h2 className="min-w-0 text-lg font-bold leading-snug text-foreground transition group-hover:text-primary-dark">
-            {jobSubjectTitle(job.subjectRaw, lang)}
+            {jobHeading(job.subjectRaw, lang)}
           </h2>
           <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark ring-1 ring-inset ring-primary/20">
             {pick(job.institution, lang)}

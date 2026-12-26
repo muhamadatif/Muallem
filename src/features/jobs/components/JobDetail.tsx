@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import type { PublicJob } from "../server/jobs.queries";
-import { jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
+import { jobHeading, jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
 
 export default function JobDetail({ job }: { job: PublicJob }) {
   const { lang } = useLang();
@@ -25,8 +25,7 @@ export default function JobDetail({ job }: { job: PublicJob }) {
       </Link>
 
       <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
-        {ar ? "مطلوب مدرس " : "Teacher needed: "}
-        {jobSubjectTitle(job.subjectRaw, lang)}
+        {jobHeading(job.subjectRaw, lang)}
       </h1>
 
       <dl className="mt-8 grid gap-4 rounded-3xl border border-white/70 bg-white/80 p-6 shadow-lg shadow-primary/5 backdrop-blur-md sm:grid-cols-2">
