@@ -99,6 +99,14 @@ model Testimonial {
   publishedAt      DateTime?
 }
 
+model BulkImportRecord {
+  id         String   @id @default(cuid())
+  naturalKey String   @unique
+  sourceUrl  String?
+  vacancyId  String
+  createdAt  DateTime @default(now())
+}
+
 model CollectedRecord {
   id          String   @id @default(cuid())
   source      String
