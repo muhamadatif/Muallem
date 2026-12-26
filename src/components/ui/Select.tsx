@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
@@ -231,7 +231,7 @@ export default function Select({ id, value, onChange, options, placeholder, disa
         onClick={() => (open ? close(false) : openList())}
         onKeyDown={onTriggerKey}
         onBlur={onBlur}
-        className={`flex h-12 w-full items-center justify-between gap-3 rounded-2xl border bg-white/95 px-4 text-start text-sm shadow-sm transition duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`flex h-12 w-full items-center justify-between gap-3 rounded-2xl border bg-white/95 px-4 text-start text-base shadow-sm transition duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60 ${
           invalid ? "border-destructive/60" : open ? "border-primary ring-2 ring-primary/20" : "border-border"
         }`}
       >

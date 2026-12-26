@@ -51,8 +51,9 @@ export default function StepPersonal({ form }: Props) {
         <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-fullName">{tr.fullName} *</label>
         <input
           id="teacher-fullName" {...register("fullName")}
+          autoComplete="name"
           placeholder={lang === "ar" ? "أحمد حسن" : "Ahmed Hassan"}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.fullName && <p className="mt-1 text-xs text-destructive">{t.wizard.required}</p>}
       </div>
@@ -60,9 +61,12 @@ export default function StepPersonal({ form }: Props) {
         <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-phone">{tr.phone} *</label>
         <input
           id="teacher-phone" {...register("phone")}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
           placeholder="+20 10X XXX XXXX"
           dir="ltr"
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
         {errors.phone && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "أدخل رقم هاتف صحيح، مثل 01012345678" : "Enter a valid phone number, e.g. 01012345678"}</p>}
       </div>
@@ -71,8 +75,10 @@ export default function StepPersonal({ form }: Props) {
         <input
           id="teacher-email" {...register("email")}
           type="email"
+          inputMode="email"
+          autoComplete="email"
           dir="ltr"
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div>

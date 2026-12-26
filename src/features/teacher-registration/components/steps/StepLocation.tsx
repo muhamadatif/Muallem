@@ -68,10 +68,11 @@ export default function StepLocation({ form }: Props) {
         <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="teacher-yearsExperience">{tr.yearsExperience}</label>
         <input
           type="number"
+          inputMode="numeric"
           id="teacher-yearsExperience" {...register("yearsExperience")}
           placeholder="5"
           dir="ltr"
-          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-right text-sm shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-right text-base shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLang } from "@/lib/i18n";
 import { useTeacherRegistration } from "../hooks/useTeacherRegistration";
@@ -37,8 +38,8 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
     const hasCv = !!form.getValues("cvUrl");
     const successText = applied
       ? lang === "ar"
-        ? `وصلنا تقديمك على وظيفة «${vacancyTitle}»${vacancyArea ? ` في ${vacancyArea}` : ""}${hasCv ? " مع السيرة الذاتية" : ""}. شكرًا لك! سنراجعه ونعاود التواصل معك خلال 24 ساعة.`
-        : `We received your application for “${vacancyTitle}”${vacancyArea ? ` in ${vacancyArea}` : ""}${hasCv ? " with your CV" : ""}. Thanks! We'll review it and get back to you within 24 hours.`
+        ? `وصلنا تقديمك على وظيفة «${vacancyTitle}»${vacancyArea ? ` في ${vacancyArea}` : ""}${hasCv ? " مع السيرة الذاتية" : ""}.`
+        : `We received your application for “${vacancyTitle}”${vacancyArea ? ` in ${vacancyArea}` : ""}${hasCv ? " with your CV" : ""}.`
       : hasCv
         ? lang === "ar"
           ? `${w.successTeacher} تم حفظ سيرتك الذاتية.`
@@ -48,6 +49,14 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card rounded-2xl p-8 text-center">
         <SuccessCheck />
         <p className="text-lg font-semibold">{successText}</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          {lang === "ar"
+            ? "هنكلمك على واتساب على الرقم اللي كتبته خلال 24 ساعة."
+            : "We’ll contact you on WhatsApp at the number you entered within 24 hours."}
+        </p>
+        <Link href="/jobs" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-dark px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:shadow-lg">
+          {lang === "ar" ? "شوف الوظايف دلوقتي" : "See jobs now"}
+        </Link>
       </motion.div>
     );
   }

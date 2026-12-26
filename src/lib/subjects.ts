@@ -193,4 +193,4 @@ export const subjectKeysForSearch = (query: string): string[] => {
 export const formatSubjects = (raw?: string | null, lang: Lang = "ar"): string =>
   decodeSubjects(raw)
     .map((key) => subjectLabel(key, lang))
-    .join(lang === "ar" ? "، " : ", ");
+    .join(lang === "ar" ? "? " : ", ");

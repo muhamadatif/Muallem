@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ApplyNotice from "@/features/jobs/components/ApplyNotice";
+import JobCard from "@/features/jobs/components/JobCard";
 import BeTeacherSection from "@/features/landing/components/sections/BeTeacherSection";
-import { getPublicJob } from "@/features/jobs/server/jobs.queries";
+import { getPublicJob, listPublicJobs } from "@/features/jobs/server/jobs.queries";
 
 const TITLE = "سجّل كمدرّس مجانًا وقدّم على وظائف التدريس | مُعلِّم";
 const DESCRIPTION = "سجّل ملفك كمدرّس مجانًا وقدّم على وظائف التدريس في المدارس والكليّات والحضانات التي تناسب مادتك ومرحلتك. لا رسوم على المدرّسين.";
@@ -21,11 +23,35 @@ export default async function TeachersPage({ searchParams }: { searchParams: Sea
   const rawJob = Array.isArray(sp.job) ? sp.job[0] : sp.job;
   const rawVacancy = Array.isArray(sp.vacancy) ? sp.vacancy[0] : sp.vacancy;
   const jobId = rawJob && /^[a-z0-9]{8,40}$/i.test(rawJob) ? rawJob : rawVacancy && /^[a-z0-9]{8,40}$/i.test(rawVacancy) ? rawVacancy : null;
-  const job = jobId ? await getPublicJob(jobId) : null;
+  const [job, latest] = await Promise.all([jobId ? getPublicJob(jobId) : Promise.resolve(null), listPublicJobs({ page: 1 })]);
+  const recentJobs = latest.jobs.slice(0, 3);
 
+  const lang = Array.isArray(sp.lang) ? sp.lang[0] : sp.lang;
+  const ar = lang !== "en";
   return (
     <>
       {jobId && <ApplyNotice vacancyId={jobId} job={job} />}
+      <section className="border-b border-border/60 bg-background px-4 py-10">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-primary-dark">
+                {ar ? `${latest.total.toLocaleString("ar-EG")} ????? ????? ????` : `${latest.total.toLocaleString("en-US")} jobs available now`}
+              </p>
+              <h2 className="mt-1 text-2xl font-bold text-foreground">{ar ? "????? ?????? ??????" : "Jobs open now"}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{ar ? "??? ??????? ???? ?????? ??? ????? ?? ??? ??????." : "See jobs that fit you and apply from the same page."}</p>
+            </div>
+            <Link href={ar ? "/jobs" : "/jobs?lang=en"} className="inline-flex min-h-11 items-center justify-center self-start rounded-full border border-primary/30 bg-white px-5 py-2.5 text-sm font-semibold text-primary-dark transition hover:bg-primary/5">
+              {ar ? "??? ?? ???????" : "See all jobs"}
+            </Link>
+          </div>
+          {recentJobs.length > 0 && (
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {recentJobs.map((j) => <JobCard key={j.id} job={j} />)}
+            </ul>
+          )}
+        </div>
+      </section>
       <BeTeacherSection job={job} />
     </>
   );

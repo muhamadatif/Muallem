@@ -218,7 +218,7 @@ export default function MultiSelect({
               }}
               onKeyDown={onSearchKey}
               placeholder={searchPlaceholder ?? placeholder}
-              className="h-8 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              className="h-8 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
             />
             {value.length > 0 && (
               <button
@@ -312,7 +312,7 @@ export default function MultiSelect({
           }
         }}
         onBlur={onBlur}
-        className={`flex min-h-12 w-full flex-wrap items-center justify-between gap-2 rounded-2xl border bg-white/95 px-4 py-2 text-start text-sm shadow-sm transition duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`flex min-h-12 w-full flex-wrap items-center justify-between gap-2 rounded-2xl border bg-white/95 px-4 py-2 text-start text-base shadow-sm transition duration-200 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60 ${
           invalid ? "border-destructive/60" : open ? "border-primary ring-2 ring-primary/20" : "border-border"
         }`}
       >

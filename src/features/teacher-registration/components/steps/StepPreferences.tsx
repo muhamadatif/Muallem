@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { UseFormReturn } from "react-hook-form";
 import { useLang } from "@/lib/i18n";
@@ -20,20 +20,22 @@ export default function StepPreferences({ form }: Props) {
           <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-salaryMin">{tr.salaryMin}</label>
           <input
             type="number"
+            inputMode="numeric"
             id="teacher-salaryMin" {...register("salaryMin")}
             placeholder="8000"
             dir="ltr"
-            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-salaryMax">{tr.salaryMax}</label>
           <input
             type="number"
+            inputMode="numeric"
             id="teacher-salaryMax" {...register("salaryMax")}
             placeholder="12000"
             dir="ltr"
-            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
       </div>
@@ -41,8 +43,8 @@ export default function StepPreferences({ form }: Props) {
         <textarea
           {...register("notes")}
           rows={3}
-          placeholder={lang === "ar" ? "أي تفاصيل تودّ إضافتها" : "Any details you would like to add"}
-          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          placeholder={lang === "ar" ? "?? ?????? ??? ??????" : "Any details you would like to add"}
+          className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
     </div>

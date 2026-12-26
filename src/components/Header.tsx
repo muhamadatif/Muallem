@@ -76,6 +76,10 @@ export default function Header() {
     return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   };
 
+  const teacherFacing = pathname === "/teachers" || pathname === "/jobs" || pathname.startsWith("/jobs/");
+  const ctaHref = teacherFacing ? "/teachers#be-teacher" : "/schools";
+  const ctaLabel = teacherFacing ? (lang === "ar" ? "سجّل كمدرّس" : "Register as a teacher") : (lang === "ar" ? "ابدأ" : "Start");
+
   const toggleLang = () => setLang(lang === "ar" ? "en" : "ar");
 
   return (
@@ -102,8 +106,8 @@ export default function Header() {
           >
             {t.nav.toggle}
           </button>
-          <Link href="/schools" className="inline-flex min-h-11 items-center rounded-full bg-primary-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-foreground">
-            {lang === "ar" ? "ابدأ" : "Start"}
+          <Link href={ctaHref} className="inline-flex min-h-11 items-center rounded-full bg-primary-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-foreground">
+            {ctaLabel}
           </Link>
         </nav>
 
@@ -152,10 +156,11 @@ export default function Header() {
               </Link>
             ))}
             <Link
-              href="/schools"
+              href={ctaHref}
+              onClick={() => setOpen(false)}
               className="mt-2 flex min-h-12 items-center justify-center rounded-2xl bg-primary-dark text-sm font-semibold text-white transition hover:bg-foreground"
             >
-              {lang === "ar" ? "ابدأ الآن" : "Get started"}
+              {ctaLabel}
             </Link>
           </nav>
         </div>
