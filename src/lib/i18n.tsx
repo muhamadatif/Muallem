@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { MotionConfig } from "framer-motion";
 import {
   createContext,
@@ -95,7 +95,7 @@ const translations = {
       of: "من",
       successTeacher: "وصلنا ملفك، شكرًا لك! سنراجعه وننشره خلال 24 ساعة.",
       successSchool:
-        "???? ????? ???????? ??????. ?? ??????? ?? ?????? ??????? ????.",
+        "طلبك اتنشر وبنراجعه دلوقتي. لو محتاجين أي تفاصيل هنتواصل معاك.",
       error: "حدثت مشكلة أثناء الإرسال. حاول مرة أخرى، أو تواصل معنا عبر واتساب.",
       required: "هذا الحقل مطلوب",
     },

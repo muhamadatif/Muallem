@@ -36,13 +36,13 @@ export default async function TeachersPage({ searchParams }: { searchParams: Sea
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-primary-dark">
-                {ar ? `${latest.total.toLocaleString("ar-EG")} ????? ????? ????` : `${latest.total.toLocaleString("en-US")} jobs available now`}
+                {ar ? `${latest.total.toLocaleString("ar-EG")} وظيفة متاحة الآن` : `${latest.total.toLocaleString("en-US")} jobs available now`}
               </p>
-              <h2 className="mt-1 text-2xl font-bold text-foreground">{ar ? "????? ?????? ??????" : "Jobs open now"}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{ar ? "??? ??????? ???? ?????? ??? ????? ?? ??? ??????." : "See jobs that fit you and apply from the same page."}</p>
+              <h2 className="mt-1 text-2xl font-bold text-foreground">{ar ? "أحدث الوظائف المتاحة" : "Latest open jobs"}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{ar ? "الوظائف دي جاية من مدارس بتدوّر على مدرسين دلوقتي. سجّل ملفك وهنوصلك بأول وظيفة تناسبك." : "These jobs come from schools hiring now. Register your profile and we’ll connect you to the first role that fits."}</p>
             </div>
             <Link href={ar ? "/jobs" : "/jobs?lang=en"} className="inline-flex min-h-11 items-center justify-center self-start rounded-full border border-primary/30 bg-white px-5 py-2.5 text-sm font-semibold text-primary-dark transition hover:bg-primary/5">
-              {ar ? "??? ?? ???????" : "See all jobs"}
+              {ar ? "شوف كل الوظائف" : "See all jobs"}
             </Link>
           </div>
           {recentJobs.length > 0 && (

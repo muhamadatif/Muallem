@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { UseFormReturn } from "react-hook-form";
 import { useLang } from "@/lib/i18n";
@@ -43,7 +43,7 @@ export default function StepPreferences({ form }: Props) {
         <textarea
           {...register("notes")}
           rows={3}
-          placeholder={lang === "ar" ? "?? ?????? ??? ??????" : "Any details you would like to add"}
+          placeholder={lang === "ar" ? "أي تفاصيل تحب تضيفها" : "Any details you would like to add"}
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
