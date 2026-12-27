@@ -39,6 +39,9 @@ export default function StepPreferences({ form }: Props) {
           />
         </div>
       </div>
+      {form.formState.errors.salaryMax && (
+        <p className="text-xs text-destructive">{lang === "ar" ? "الحد الأدنى يجب أن لا يتجاوز المستهدف" : "Minimum must not exceed target"}</p>
+      )}
       <div>
         <textarea
           {...register("notes")}

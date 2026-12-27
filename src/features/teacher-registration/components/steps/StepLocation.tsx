@@ -70,7 +70,7 @@ export default function StepLocation({ form }: Props) {
           type="number"
           inputMode="numeric"
           id="teacher-yearsExperience" {...register("yearsExperience")}
-          placeholder="5"
+          placeholder=""
           dir="ltr"
           className="h-12 w-full rounded-2xl border border-border bg-white/95 px-4 text-right text-base shadow-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />

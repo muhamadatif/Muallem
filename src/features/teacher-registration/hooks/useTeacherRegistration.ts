@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,36 +8,82 @@ import { useMutation } from "@tanstack/react-query";
 import { teacherSchema, TEACHER_STEP_KEYS, type TeacherFormValues } from "../schemas/teacher.schema";
 import { createTeacher } from "../services/teacher.service";
 
+const STORAGE_KEY = "muallem-teacher-wizard";
+
+type Persisted = { step: number; done: boolean; values: Partial<TeacherFormValues> };
+
+const loadPersisted = (): Persisted | null => {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Persisted;
+    if (typeof parsed?.step !== "number" || typeof parsed?.done !== "boolean" || !parsed?.values) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+};
+
+const clearPersisted = () => {
+  if (typeof window !== "undefined") window.sessionStorage.removeItem(STORAGE_KEY);
+};
+
 export const useTeacherRegistration = () => {
-  const [step, setStep] = useState(0);
-  const [done, setDone] = useState(false);
+  const [persisted] = useState<Persisted | null>(() => loadPersisted());
+  const [step, setStep] = useState(() => Math.min(Math.max(0, persisted?.step ?? 0), TEACHER_STEP_KEYS.length - 1));
+  const [done, setDone] = useState(() => persisted?.done ?? false);
   const searchParams = useSearchParams();
-  const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy") ?? "";
+  const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy") ?? persisted?.values?.vacancyId ?? "";
+
+  const defaultValues: Partial<TeacherFormValues> = {
+    fullName: "",
+    phone: "",
+    email: "",
+    subjects: [],
+    educationStage: "",
+    city: "",
+    district: "",
+    yearsExperience: "",
+    availability: "",
+    salaryMin: "",
+    salaryMax: "",
+    notes: "",
+    ...(persisted?.values ?? {}),
+    vacancyId: vacancyId || persisted?.values?.vacancyId || "",
+  };
 
   const form = useForm<TeacherFormValues>({
     resolver: zodResolver(teacherSchema),
     mode: "onTouched",
-    defaultValues: {
-      fullName: "",
-      phone: "",
-      email: "",
-      subjects: [],
-      educationStage: "",
-      city: "",
-      district: "",
-      yearsExperience: "",
-      availability: "",
-      salaryMin: "",
-      salaryMax: "",
-      notes: "",
-      vacancyId,
-    } as Partial<TeacherFormValues>,
+    defaultValues: defaultValues as Partial<TeacherFormValues>,
   });
 
   const mutation = useMutation({
     mutationFn: createTeacher,
     onSuccess: () => setDone(true),
   });
+
+  // Persist step, done and form values on every change.
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      try {
+        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, done, values }));
+      } catch {
+        // ignore
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form, step, done]);
+
+  // Persist step/done changes even if form values unchanged.
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, done, values: form.getValues() }));
+    } catch {
+      // ignore
+    }
+  }, [step, done, form]);
 
   const next = async () => {
     const keys = TEACHER_STEP_KEYS[step];
@@ -65,6 +111,27 @@ export const useTeacherRegistration = () => {
 
   const back = () => setStep((s) => Math.max(0, s - 1));
 
+  const reset = useCallback(() => {
+    clearPersisted();
+    setStep(0);
+    setDone(false);
+    form.reset({
+      fullName: "",
+      phone: "",
+      email: "",
+      subjects: [],
+      educationStage: "",
+      city: "",
+      district: "",
+      yearsExperience: "",
+      availability: "",
+      salaryMin: "",
+      salaryMax: "",
+      notes: "",
+      vacancyId,
+    } as Partial<TeacherFormValues>);
+  }, [form, vacancyId]);
+
   return {
     form,
     step,
@@ -73,5 +140,6 @@ export const useTeacherRegistration = () => {
     done,
     isSubmitting: mutation.isPending,
     error: mutation.isError,
+    reset,
   };
 };

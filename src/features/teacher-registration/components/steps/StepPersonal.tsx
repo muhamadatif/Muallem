@@ -74,12 +74,13 @@ export default function StepPersonal({ form }: Props) {
         <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-email">{lang === "ar" ? "البريد الإلكتروني (اختياري)" : "Email (optional)"}</label>
         <input
           id="teacher-email" {...register("email")}
-          type="email"
+          type="text"
           inputMode="email"
           autoComplete="email"
           dir="ltr"
           className="w-full rounded-2xl border border-border bg-white px-4 py-3 text-right text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
+        {errors.email && <p className="mt-1 text-xs text-destructive">{lang === "ar" ? "أدخل بريداً إلكترونياً صحيحاً" : "Enter a valid email address"}</p>}
       </div>
       <div>
         <label className="mb-1 block text-sm font-medium text-foreground" htmlFor="teacher-cv">
@@ -96,7 +97,7 @@ export default function StepPersonal({ form }: Props) {
           htmlFor="teacher-cv"
           className="flex min-h-11 w-full cursor-pointer items-center justify-center rounded-2xl border border-border bg-white px-4 py-3 text-sm font-semibold text-primary transition hover:bg-muted"
         >
-          {lang === "ar" ? "ارفع سيرتك الذاتية (PDF أو DOC)" : "Upload your CV (PDF or DOC)"}
+          {lang === "ar" ? "اختيار ملف" : "Choose file"}
         </label>
         {uploading && <p className="mt-1 text-xs text-muted-foreground">{lang === "ar" ? "جارٍ الرفع..." : "Uploading..."}</p>}
         {uploadError && <p className="mt-1 text-xs text-destructive">{uploadError}</p>}

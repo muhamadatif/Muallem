@@ -22,7 +22,7 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
   const w = t.wizard;
   const searchParams = useSearchParams();
   const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy");
-  const { form, step, next, back, done, isSubmitting, error } = useTeacherRegistration();
+  const { form, step, next, back, done, isSubmitting, error, reset } = useTeacherRegistration();
   const [vacancyTitle, setVacancyTitle] = useState(job?.subject?.ar ?? "");
   const [vacancyArea, setVacancyArea] = useState(job?.district?.ar ?? job?.governorate?.ar ?? "");
 
@@ -51,11 +51,11 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
         <p className="text-lg font-semibold">{successText}</p>
         <p className="mt-3 text-sm text-muted-foreground">
           {lang === "ar"
-            ? "هنكلمك على واتساب على الرقم اللي كتبته خلال 24 ساعة."
-            : "We’ll contact you on WhatsApp at the number you entered within 24 hours."}
+            ? "تأكد أن رقمك مفعّل على واتساب — سنراسلك خلال 24 ساعة."
+            : "Make sure your number is active on WhatsApp — we’ll message you within 24 hours."}
         </p>
         <Link href="/jobs" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-primary-dark px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:shadow-lg">
-          {lang === "ar" ? "شوف الوظايف دلوقتي" : "See jobs now"}
+          {lang === "ar" ? "شوف الوظائف دلوقتي" : "See jobs now"}
         </Link>
       </motion.div>
     );

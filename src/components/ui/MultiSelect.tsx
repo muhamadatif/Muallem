@@ -106,7 +106,7 @@ export default function MultiSelect({
     const spaceAbove = rect.top - headerH;
     const openUp = spaceBelow < 320 && spaceAbove > spaceBelow;
     const searchRowHeight = 56;
-    const maxHeight = Math.max(160, Math.min(272, (openUp ? spaceAbove : spaceBelow) - searchRowHeight));
+    const maxHeight = Math.max(200, Math.min(360, (openUp ? spaceAbove : spaceBelow) - searchRowHeight));
     setPlacement(openUp ? "up" : "down");
     setListStyle(
       openUp
@@ -147,6 +147,7 @@ export default function MultiSelect({
 
   const toggle = (optionValue: string) => {
     onChange(selectedSet.has(optionValue) ? value.filter((v) => v !== optionValue) : [...value, optionValue]);
+    close(false);
   };
 
   const onSearchKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -218,7 +219,7 @@ export default function MultiSelect({
               }}
               onKeyDown={onSearchKey}
               placeholder={searchPlaceholder ?? placeholder}
-              className="h-8 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+              className="h-8 min-w-0 flex-1 bg-transparent px-2 text-base text-foreground outline-none placeholder:text-muted-foreground"
             />
             {value.length > 0 && (
               <button
