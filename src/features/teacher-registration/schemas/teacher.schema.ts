@@ -5,6 +5,7 @@ export const teacherStep1Schema = z.object({
   fullName: z.string().min(1, "required"),
   phone: z.string().trim().transform((v) => v.replace(/\s+/g, "").replace(/^0020/, "+20")).pipe(z.string().regex(/^(01[0125]\d{8}|\+?201[0125]\d{8})$/, "invalid")),
   email: z.string().optional().refine((value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), "invalid"),
+  cvUrl: z.string().trim().min(1, "required"),
 });
 
 export const teacherStep2Schema = z.object({
@@ -23,7 +24,6 @@ export const teacherStep4Schema = z.object({
   salaryMin: z.string().optional(),
   salaryMax: z.string().optional(),
   notes: z.string().optional(),
-  cvUrl: z.string().optional(),
   vacancyId: z.string().optional(),
 });
 

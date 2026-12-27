@@ -110,6 +110,12 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
             {isSubmitting ? w.submitting : step === STEPS.length - 1 ? w.submit : w.next}
           </button>
         </div>
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          {lang === "ar" ? "بالتسجيل أنت موافق على " : "By registering, you agree to the "}
+          <Link href="/privacy" className="font-semibold text-primary hover:underline">
+            {lang === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
+          </Link>
+        </p>
       </form>
       <p className="mt-4 text-center text-xs text-muted-foreground">
         {lang === "ar" ? "تحتاج مساعدة؟ واتساب" : "Need help? WhatsApp"}{" "}

@@ -16,8 +16,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ar: "البيانات التي نجمعها", en: "What we collect" },
     body: [
       {
-        ar: "من المدرّسين: الاسم، ورقم الهاتف، والبريد الإلكتروني، والمحافظة والمنطقة، والمواد والمراحل، وسنوات الخبرة، والراتب المتوقّع، وأي سيرة ذاتية يختار المدرّس رفعها.",
-        en: "From teachers: name, phone, email, governorate and area, subjects and stages, years of experience, expected salary, and any CV the teacher chooses to upload.",
+        ar: "من المدرّسين: الاسم، ورقم الهاتف، والبريد الإلكتروني، والمحافظة والمنطقة، والمواد والمراحل، وسنوات الخبرة، والراتب المتوقّع، والسيرة الذاتية التي يرفعها المدرّس عند التسجيل (إجبارية).",
+        en: "From teachers: name, phone, email, governorate and area, subjects and stages, years of experience, expected salary, and the CV uploaded during registration (required).",
       },
       {
         ar: "من المؤسسات: اسم المؤسسة ونوعها، والمحافظة والعنوان، وبيانات الشخص المسؤول للتواصل، والمواد والمراحل المطلوبة.",
@@ -29,8 +29,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ar: "لماذا نجمعها", en: "Why we use it" },
     body: [
       {
-        ar: "لمطابقة المدرّسين بالوظائف المناسبة، والتواصل معك، وتحسين الخدمة.",
-        en: "To match teachers with suitable jobs, to contact you, and to improve the service.",
+        ar: "لمطابقة المدرّسين بالوظائف المناسبة، وإرسال بيانات المدرّس وسيرته إلى المدارس والحضانات اللي بتوظّف على المنصة، والتواصل معك، وتحسين الخدمة.",
+        en: "To match teachers with suitable jobs, to send teacher details and CVs to schools and nurseries hiring on the platform, to contact you, and to improve the service.",
       },
     ],
   },
@@ -38,8 +38,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ar: "من يطّلع على بياناتك", en: "Who sees your data" },
     body: [
       {
-        ar: "لا تعرض الوظائف المنشورة على الموقع اسم المؤسسة أو بيانات التواصل. ولا تُشارك بياناتك مع المؤسسة إلا عند تقديمك على وظيفة، أو عند ترشيحنا لك بموافقتك. ولا نبيع بياناتك.",
-        en: "Public job listings do not show the institution's name or contact details. Your details are shared with an institution only when you apply for a job, or when we propose you with your consent. We do not sell your data.",
+        ar: "بيانات المدرّس وسيرته الذاتية بتتخزّن على المنصة وبتتبعت للمدارس والحضانات اللي بتوظّف على المنصة عشان يراجعوا ملفه ويقابلوه ويوظفوه، وبصفة خاصة عند تقديمك على وظيفة أو عند ترشيحنا لك بموافقتك. لا تعرض الوظائف المنشورة على الموقع اسم المؤسسة أو بيانات التواصل، ولا نبيع بياناتك.",
+        en: "Teacher details and CVs are stored on the platform and sent to schools and nurseries hiring on the platform so they can review, interview and hire teachers — in particular when you apply for a job or when we propose you with your consent. Public job listings do not show the institution's name or contact details, and we do not sell your data.",
       },
     ],
   },
@@ -47,8 +47,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ar: "مدة الاحتفاظ بالبيانات", en: "How long we keep it" },
     body: [
       {
-        ar: "نحتفظ بالبيانات ما دام ملفك أو طلبك نشطًا. وتُخزَّن السير الذاتية بسرّية، ولا تتاح إلا لفريق مُعلِّم.",
-        en: "We keep data while your profile or request is active. CVs are stored privately and are only available to the Muallem team.",
+        ar: "نحتفظ ببيانات المدرّس وسيرته الذاتية ما دام ملفه أو طلبه نشطًا. تُخزَّن السير الذاتية بسرّية، ولا تُتاح إلا لفريق مُعلِّم وللمدارس والحضانات اللي بتوظّف على المنصة حسب ما هو موضّح أعلاه.",
+        en: "We keep teacher details and CVs while the profile or request is active. CVs are stored privately and are only available to the Muallem team and to schools and nurseries hiring on the platform as explained above.",
       },
     ],
   },
@@ -56,8 +56,8 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ar: "حقوقك", en: "Your rights" },
     body: [
       {
-        ar: `يمكنك طلب تعديل بياناتك أو حذفها في أي وقت بمراسلتنا على ${SITE_EMAIL}، وسنرد عليك خلال 30 يومًا.`,
-        en: `You can ask us to correct or delete your data at any time by emailing ${SITE_EMAIL}. We will reply within 30 days.`,
+        ar: `تقدر تطلب مسح بياناتك وسيرتك الذاتية أو تعديلها في أي وقت بمراسلتنا على ${SITE_EMAIL}، وسنرد عليك خلال 30 يومًا.`,
+        en: `You can request deletion of your data and CV, or ask us to correct them, at any time by emailing ${SITE_EMAIL}. We will reply within 30 days.`,
       },
     ],
   },

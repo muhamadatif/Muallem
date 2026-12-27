@@ -49,6 +49,7 @@ export const useTeacherRegistration = () => {
     salaryMin: "",
     salaryMax: "",
     notes: "",
+    cvUrl: "",
     ...(persisted?.values ?? {}),
     vacancyId: vacancyId || persisted?.values?.vacancyId || "",
   };
@@ -128,6 +129,7 @@ export const useTeacherRegistration = () => {
       salaryMin: "",
       salaryMax: "",
       notes: "",
+      cvUrl: "",
       vacancyId,
     } as Partial<TeacherFormValues>);
   }, [form, vacancyId]);
