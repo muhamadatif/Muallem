@@ -41,8 +41,11 @@ export default async function TeachersPage({ searchParams }: { searchParams: Sea
               <h2 className="mt-1 text-2xl font-bold text-foreground">{ar ? "أحدث الوظائف المتاحة" : "Latest open jobs"}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{ar ? "الوظائف دي جاية من مدارس بتدوّر على مدرسين دلوقتي. سجّل ملفك وهنوصلك بأول وظيفة تناسبك." : "These jobs come from schools hiring now. Register your profile and we’ll connect you to the first role that fits."}</p>
             </div>
-            <Link href={ar ? "/jobs" : "/jobs?lang=en"} className="inline-flex min-h-11 items-center justify-center self-start rounded-full border border-primary/30 bg-white px-5 py-2.5 text-sm font-semibold text-primary-dark transition hover:bg-primary/5">
+            <Link href={ar ? "/jobs" : "/jobs?lang=en"} className="group inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-primary/30 bg-white px-5 py-2.5 text-sm font-semibold text-primary-dark transition hover:bg-primary/5">
               {ar ? "شوف كل الوظائف" : "See all jobs"}
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5">
+                <path d="M7.5 4.5L13 10l-5.5 5.5" />
+              </svg>
             </Link>
           </div>
           {recentJobs.length > 0 && (
