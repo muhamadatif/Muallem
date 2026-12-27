@@ -20,8 +20,23 @@ export default function JobDetail({ job }: { job: PublicJob }) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-8">
-      <Link href="/jobs" className="text-sm text-primary hover:underline">
-        {ar ? "← كل الوظائف" : "← All jobs"}
+      <Link
+        href="/jobs"
+        className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/70 px-4 py-2 text-sm font-semibold text-primary shadow-sm backdrop-blur transition hover:-translate-x-0.5 hover:border-primary/40 hover:bg-primary/10 hover:shadow-md rtl:hover:translate-x-0.5"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4 transition-transform group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
+        >
+          <path d="M12.5 4.5L7 10l5.5 5.5" />
+        </svg>
+        {ar ? "كل الوظائف" : "All jobs"}
       </Link>
 
       <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
