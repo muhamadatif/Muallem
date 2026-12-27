@@ -145,7 +145,7 @@ const ROLE_WORDS = new Set(["مدرس", "مدرّس", "معلم", "teacher"]);
 export const jobSubjectTitle = (raw: string | null | undefined, lang: Lang) => {
   const keys = decodeSubjects(raw);
   if (lang !== "ar") return formatSubjects(raw, lang);
-  if (keys.length === 0) return formatSubjects(raw, lang);
+  if (keys.length === 0) return lang === "ar" ? "مدرّس" : formatSubjects(raw, lang);
   const nouns = keys.map((key) => {
     if (key.startsWith("custom:")) return key.slice("custom:".length);
     return ROLE_NOUNS[key] ?? subjectLabel(key, "ar");
