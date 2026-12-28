@@ -17,13 +17,13 @@ export default function NeedTeacherSection() {
       id="need-teacher"
       className="flex min-h-screen flex-col justify-center bg-white py-16"
     >
-      <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-4 lg:grid-cols-2">
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-80px" }}
           variants={fadeUp}
-          className="lg:sticky lg:top-24"
+          className="min-w-0 lg:sticky lg:top-24"
         >
           <h1 className="text-3xl font-bold">{t.needTeacher.title}</h1>
           <p className="mt-3 text-muted-foreground">{t.needTeacher.subtitle}</p>
@@ -37,7 +37,7 @@ export default function NeedTeacherSection() {
             className="mt-6 aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[420px]"
           />
         </motion.div>
-        <div className="scroll-mt-[88px]">
+        <div className="min-w-0 scroll-mt-[88px]">
           <SchoolWizard />
         </div>
       </div>
