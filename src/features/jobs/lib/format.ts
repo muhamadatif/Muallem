@@ -20,6 +20,26 @@ export const salaryText = (min: number | null, max: number | null, lang: Lang, d
 export const postedText = (iso: string, lang: Lang) =>
   new Date(iso).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" });
 
+/** Latin numerals across both Arabic and English public pages. */
+export const formatNumber = (n: number) => n.toLocaleString("en-US");
+
+const JOB_COUNT_ADJECTIVES = {
+  open: { singular: "مفتوحة", dual: "مفتوحتان" },
+  available: { singular: "متاحة", dual: "متاحتان" },
+};
+
+/** Correct Arabic count phrase for jobs: 4 وظائف مفتوحة, 11 وظيفة مفتوحة, 2 وظيفتان مفتوحتان. */
+export const arabicJobCount = (count: number, kind: keyof typeof JOB_COUNT_ADJECTIVES) => {
+  const adjective = JOB_COUNT_ADJECTIVES[kind];
+  const digits = formatNumber(count);
+  const lastTwo = count % 100;
+  if (count === 0) return `لا وظائف ${adjective.singular}`;
+  if (count === 1) return `وظيفة ${adjective.singular} واحدة`;
+  if (count === 2) return `وظيفتان ${adjective.dual}`;
+  if (count < 100 && lastTwo >= 3 && lastTwo <= 10) return `${digits} وظائف ${adjective.singular}`;
+  return `${digits} وظيفة ${adjective.singular}`;
+};
+
 const LEVEL_LABELS_AR: Record<string, string> = {
   "Secondary": "ثانوي",
   "Preparatory / secondary": "إعدادي / ثانوي",

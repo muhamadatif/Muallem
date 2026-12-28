@@ -8,7 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { REQUEST_STAGES } from "@/lib/stages";
 import { subjectOptions } from "@/lib/subjects";
 import type { JobFilters, PublicJob } from "../server/jobs.queries";
-import { jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
+import { arabicJobCount, formatNumber, jobSubjectTitle, levelLabel, pick, postedText, salaryText } from "../lib/format";
 import JobCard from "./JobCard";
 
 type Props = { jobs: PublicJob[]; total: number; filters: Omit<JobFilters, "page"> };
@@ -70,8 +70,8 @@ export default function JobsBrowser({ jobs, total, filters }: Props) {
         {jobs.length === 0
           ? (ar ? "مفيش وظائف مطابقة" : "No matching jobs")
           : ar
-            ? `${total} وظيفة مفتوحة`
-            : `${total} open ${total === 1 ? "job" : "jobs"}`}
+            ? arabicJobCount(total, "open")
+            : `${formatNumber(total)} open ${total === 1 ? "job" : "jobs"}`}
       </p>
 
       {jobs.length === 0 ? (

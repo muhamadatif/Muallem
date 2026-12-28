@@ -3,6 +3,7 @@ import Link from "next/link";
 import ApplyNotice from "@/features/jobs/components/ApplyNotice";
 import JobCard from "@/features/jobs/components/JobCard";
 import BeTeacherSection from "@/features/landing/components/sections/BeTeacherSection";
+import { arabicJobCount, formatNumber } from "@/features/jobs/lib/format";
 import { getPublicJob, listPublicJobs } from "@/features/jobs/server/jobs.queries";
 
 const TITLE = "سجّل كمدرّس مجانًا وقدّم على وظائف التدريس | مُعلِّم";
@@ -36,7 +37,7 @@ export default async function TeachersPage({ searchParams }: { searchParams: Sea
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-primary-dark">
-                {ar ? `${latest.total.toLocaleString("ar-EG")} وظيفة متاحة الآن` : `${latest.total.toLocaleString("en-US")} jobs available now`}
+                {ar ? `${arabicJobCount(latest.total, "available")} الآن` : `${formatNumber(latest.total)} jobs available now`}
               </p>
               <h2 className="mt-1 text-2xl font-bold text-foreground">{ar ? "أحدث الوظائف المتاحة" : "Latest open jobs"}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{ar ? "الوظائف دي جاية من مدارس بتدوّر على مدرسين دلوقتي. سجّل ملفك وهنوصلك بأول وظيفة تناسبك." : "These jobs come from schools hiring now. Register your profile and we’ll connect you to the first role that fits."}</p>
