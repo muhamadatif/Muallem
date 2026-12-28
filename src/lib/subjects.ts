@@ -35,7 +35,7 @@ export const SUBJECTS: SubjectOption[] = [
   { key: "physics", ar: "الفيزياء", en: "Physics", aliases: ["فيزياء", "الفيزياء"] },
   { key: "chemistry", ar: "الكيمياء", en: "Chemistry", aliases: ["كيمياء", "الكيمياء"] },
   { key: "biology", ar: "الأحياء", en: "Biology", aliases: ["أحياء", "الأحياء"] },
-  { key: "science", ar: "العلوم", en: "General Science", aliases: ["علوم", "العلوم", "Science"] },
+  { key: "science", ar: "العلوم", en: "General Science", aliases: ["علوم", "العلوم", "العلوم (عام)", "Science"] },
   { key: "astronomy", ar: "الفلك", en: "Astronomy", aliases: ["فلك", "Astronomy"] },
   { key: "geology", ar: "الجيولوجيا", en: "Geology", aliases: ["جيولوجيا"] },
   { key: "environmental-science", ar: "العلوم البيئية", en: "Environmental Science", aliases: ["علوم بيئية"] },
@@ -47,24 +47,24 @@ export const SUBJECTS: SubjectOption[] = [
   { key: "sociology", ar: "علم الاجتماع", en: "Sociology" },
   { key: "economics", ar: "الاقتصاد", en: "Economics", aliases: ["اقتصاد"] },
   { key: "political-science", ar: "العلوم السياسية", en: "Political Science", aliases: ["علوم سياسية"] },
-  { key: "islamic-studies", ar: "التربية الإسلامية", en: "Islamic Studies", aliases: ["تربية إسلامية", "Islamic"] },
+  { key: "islamic-studies", ar: "التربية الإسلامية", en: "Islamic Studies", aliases: ["تربية إسلامية", "دين إسلامي", "Islamic"] },
   { key: "christian-studies", ar: "التربية المسيحية", en: "Christian Studies", aliases: ["تربية مسيحية", "Christian"] },
   { key: "ethics", ar: "الأخلاق والقيم", en: "Ethics & Values", aliases: ["أخلاق", "التربية الأخلاقية", "Ethics"] },
   {
     key: "computer-science",
     ar: "الحاسوب وتكنولوجيا المعلومات",
     en: "Computer Science & ICT",
-    aliases: ["حاسوب", "كمبيوتر", "تكنولوجيا المعلومات", "الحاسوب", "Computer", "ICT", "IT"],
+    aliases: ["حاسوب", "كمبيوتر", "تكنولوجيا المعلومات", "الحاسوب", "الحاسب الآلي", "حاسوب / ICT", "Computer", "ICT", "IT"],
   },
   { key: "data-science", ar: "علم البيانات", en: "Data Science" },
   { key: "ai", ar: "الذكاء الاصطناعي", en: "Artificial Intelligence", aliases: ["AI"] },
   { key: "robotics", ar: "الروبوتات", en: "Robotics", aliases: ["روبوتات"] },
   { key: "electronics", ar: "الإلكترونيات", en: "Electronics", aliases: ["إلكترونيات"] },
   { key: "engineering", ar: "الهندسة", en: "Engineering", aliases: ["هندسة"] },
-  { key: "art", ar: "التربية الفنية", en: "Art", aliases: ["فن", "الفنون", "Fine Arts"] },
+  { key: "art", ar: "التربية الفنية", en: "Art", aliases: ["فن", "فنون", "الفنون", "Fine Arts"] },
   { key: "music", ar: "التربية الموسيقية", en: "Music", aliases: ["موسيقى"] },
-  { key: "drama", ar: "التمثيل والمسرح", en: "Drama & Theatre", aliases: ["مسرح", "تمثيل", "Theatre"] },
-  { key: "pe", ar: "التربية البدنية", en: "Physical Education", aliases: ["تربية بدنية", "PE"] },
+  { key: "drama", ar: "التمثيل والمسرح", en: "Drama & Theatre", aliases: ["دراما", "مسرح", "تمثيل", "Theatre"] },
+  { key: "pe", ar: "التربية البدنية", en: "Physical Education", aliases: ["تربية بدنية", "التربية الرياضية", "PE"] },
   { key: "swimming", ar: "السباحة", en: "Swimming", aliases: ["سباحة"] },
   { key: "home-economics", ar: "الاقتصاد المنزلي", en: "Home Economics", aliases: ["اقتصاد منزلي"] },
   { key: "early-childhood", ar: "رياض الأطفال والحضانة", en: "Early Childhood & KG", aliases: ["حضانة", "رياض أطفال", "KG", "Kindergarten", "Preschool"] },
@@ -94,7 +94,7 @@ export const SUBJECTS: SubjectOption[] = [
     key: "business-studies",
     ar: "إدارة الأعمال",
     en: "Business Studies",
-    aliases: ["دراسات الأعمال", "بيزنس", "أعمال", "Business", "Business Administration"],
+    aliases: ["دراسات الأعمال", "بيزنس", "أعمال", "إدارة أعمال", "إدارة أعمال (اقتصاد)", "Business", "Business Administration"],
   },
   { key: "other", ar: "أخرى (حدّد)", en: "Other (specify)", aliases: ["أخرى", "Other"] },
 ];
@@ -190,7 +190,44 @@ export const subjectKeysForSearch = (query: string): string[] => {
   return keys;
 };
 
+/** Bilingual labels for custom role values imported from institution sheets that aren't in the canonical catalog. */
+const CUSTOM_LABELS: Record<string, { ar: string; en: string }> = {
+  [normalizeText("دعم تعلّم")]: { ar: "دعم تعلّم", en: "Learning Support" },
+  [normalizeText("مساعد معلم")]: { ar: "مساعد معلم", en: "Teaching Assistant" },
+  [normalizeText("رئيس قسم")]: { ar: "رئيس قسم", en: "Head of Department" },
+  [normalizeText("مونتيسوري")]: { ar: "مونتيسوري", en: "Montessori" },
+  [normalizeText("الدراسات الاجتماعية (جغرافيا-تاريخ)")]: { ar: "الدراسات الاجتماعية (جغرافيا-تاريخ)", en: "Social Studies (Geography & History)" },
+  [normalizeText("دراسات اجتماعية")]: { ar: "دراسات اجتماعية", en: "Social Studies" },
+  [normalizeText("المجال الزراعي")]: { ar: "المجال الزراعي", en: "Agriculture" },
+  [normalizeText("المجال الصناعي")]: { ar: "المجال الصناعي", en: "Industrial Technology" },
+  [normalizeText("علم نفس وفلسفة")]: { ar: "علم نفس وفلسفة", en: "Psychology & Philosophy" },
+  [normalizeText("علم النفس باللغة الإنجليزية")]: { ar: "علم النفس باللغة الإنجليزية", en: "Psychology (English)" },
+  [normalizeText("علم الاجتماع باللغة الإنجليزية")]: { ar: "علم الاجتماع باللغة الإنجليزية", en: "Sociology (English)" },
+  [normalizeText("محاسبة")]: { ar: "محاسبة", en: "Accounting" },
+  [normalizeText("مدير مدرسة")]: { ar: "مدير مدرسة", en: "School Principal" },
+  [normalizeText("قرآن وتربية إسلامية")]: { ar: "قرآن وتربية إسلامية", en: "Quran & Islamic Studies" },
+};
+
+const ROLE_ONLY_TEXTS = new Set(["مدرس", "مدرّس", "معلم", "معلمه", "teacher"]);
+
+/** Resolve a custom token's Arabic text back to a canonical subject key when one matches. */
+export const resolveSubjectKey = (token: string): string | null => {
+  if (!token.startsWith(CUSTOM_SUBJECT_PREFIX)) return isValidSubjectKey(token) ? token : null;
+  return normalizeSubjectText(token.slice(CUSTOM_SUBJECT_PREFIX.length))[0] ?? null;
+};
+
+/** Bilingual label for a stored token; custom Arabic roles are translated to English where known. */
+export const subjectTokenLabel = (token: string, lang: Lang = "ar"): string => {
+  const canonical = resolveSubjectKey(token);
+  if (canonical) return subjectLabel(canonical, lang);
+  if (!token.startsWith(CUSTOM_SUBJECT_PREFIX)) return token;
+  const text = token.slice(CUSTOM_SUBJECT_PREFIX.length).trim();
+  if (ROLE_ONLY_TEXTS.has(normalizeText(text))) return "";
+  return CUSTOM_LABELS[normalizeText(text)]?.[lang] ?? text;
+};
+
 export const formatSubjects = (raw?: string | null, lang: Lang = "ar"): string =>
   decodeSubjects(raw)
-    .map((key) => subjectLabel(key, lang))
-    .join(lang === "ar" ? "? " : ", ");
+    .map((token) => subjectTokenLabel(token, lang))
+    .filter(Boolean)
+    .join(lang === "ar" ? "، " : ", ");

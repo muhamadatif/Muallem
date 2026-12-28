@@ -90,7 +90,7 @@ export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number
               animate={{ scale: 1 }}
               transition={{ duration: 2.4, ease: "easeOut" }}
               src="/images/school-2.webp"
-              alt="أطفال في فصل دراسي"
+              alt={t.hero.imageAlt}
               className="h-[480px] w-full object-cover"
               loading="eager"
             />

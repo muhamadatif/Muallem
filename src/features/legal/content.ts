@@ -2,13 +2,14 @@ import { SITE_EMAIL } from "@/lib/site";
 
 export type LegalSection = { title: { ar: string; en: string }; body: { ar: string; en: string }[] };
 
+// TODO: Mention parents here if a parent/home-tutoring flow is added later.
 export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: { ar: "من نحن", en: "Who we are" },
     body: [
       {
-        ar: `مُعلِّم منصّة تربط المدارس والكليّات والحضانات وأولياء الأمور بمدرّسين. للتواصل معنا: ${SITE_EMAIL}.`,
-        en: `Muallem is a platform that connects schools, colleges, nurseries and parents with teachers. Contact us at ${SITE_EMAIL}.`,
+        ar: `مُعلِّم منصّة تربط المدارس والكليّات والحضانات بمدرّسين. للتواصل معنا: ${SITE_EMAIL}.`,
+        en: `Muallem is a platform that connects schools, colleges and nurseries with teachers. Contact us at ${SITE_EMAIL}.`,
       },
     ],
   },
@@ -65,7 +66,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ar: "ملفات تعريف الارتباط", en: "Cookies" },
     body: [
       {
-        ar: "يستخدم الموقع ملفات تعريف ارتباط أساسية لتشغيل الصفحات.",
+        ar: "يستخدم الموقع ملفات تعريف ارتباط أساسية لتشغيل الصفحات، وتستخدم منطقة الإدارة ملف تسجيل الدخول الخاص بها.",
         en: "The site uses essential cookies to run its pages, and the admin area uses its own login cookie.",
       },
     ],

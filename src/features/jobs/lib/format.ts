@@ -1,5 +1,5 @@
 import type { Bilingual } from "../server/jobs.queries";
-import { decodeSubjects, formatSubjects, subjectLabel } from "@/lib/subjects";
+import { decodeSubjects, formatSubjects, resolveSubjectKey, subjectLabel, subjectTokenLabel } from "@/lib/subjects";
 
 type Lang = "ar" | "en";
 
@@ -164,11 +164,12 @@ const ROLE_WORDS = new Set(["مدرس", "مدرّس", "معلم", "teacher"]);
 
 export const jobSubjectTitle = (raw: string | null | undefined, lang: Lang) => {
   const keys = decodeSubjects(raw);
-  if (lang !== "ar") return formatSubjects(raw, lang);
-  if (keys.length === 0) return lang === "ar" ? "مدرّس" : formatSubjects(raw, lang);
+  if (lang !== "ar") return formatSubjects(raw, "en") || "Teacher";
+  if (keys.length === 0) return "مدرّس";
   const nouns = keys.map((key) => {
-    if (key.startsWith("custom:")) return key.slice("custom:".length);
-    return ROLE_NOUNS[key] ?? subjectLabel(key, "ar");
+    const canonical = resolveSubjectKey(key);
+    if (canonical) return ROLE_NOUNS[canonical] ?? subjectLabel(canonical, "ar");
+    return subjectTokenLabel(key, "ar");
   });
   const filtered = nouns.map((n) => n.trim()).filter((n) => n && !ROLE_WORDS.has(n));
   if (filtered.length === 0) return "مدرّس";
@@ -178,7 +179,7 @@ export const jobSubjectTitle = (raw: string | null | undefined, lang: Lang) => {
 /** Full heading phrase shared by job page, job card, browser title and og:title. */
 export const jobHeading = (raw: string | null | undefined, lang: Lang) => {
   const subject = jobSubjectTitle(raw, lang);
-  if (lang !== "ar") return `Teacher needed: ${subject}`;
+  if (lang !== "ar") return subject === "Teacher" ? "Teacher needed" : `Teacher needed: ${subject}`;
   return `مطلوب ${subject}`;
 };
 

@@ -88,7 +88,10 @@ export default function SchoolWizard() {
           </button>
         </div>
       </form>
-      <p className="mt-4 text-center text-xs text-muted-foreground">{lang === "ar" ? "تحتاج مساعدة؟ واتساب" : "Need help? WhatsApp"} <a href="https://wa.me/201024988972" className="inline-flex min-h-11 items-center px-1 text-primary hover:underline">WhatsApp</a></p>
+      <p className="mt-4 text-center text-xs text-muted-foreground">
+        {w.help}{" "}
+        <a href="https://wa.me/201024988972" className="inline-flex min-h-11 items-center px-1 text-primary hover:underline">{w.whatsapp}</a>
+      </p>
     </div>
   );
 }

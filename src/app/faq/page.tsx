@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FaqPageHeading from "@/features/landing/components/sections/FaqPageHeading";
 import FaqSection from "@/features/landing/components/sections/FaqSection";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="mb-8 text-3xl font-bold">أسئلة شائعة</h1>
+      <FaqPageHeading />
       <FaqSection />
     </div>
   );

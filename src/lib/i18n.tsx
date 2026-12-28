@@ -1,5 +1,6 @@
 "use client";
 import { MotionConfig } from "framer-motion";
+import { arabicJobCount, formatNumber } from "@/features/jobs/lib/format";
 import {
   createContext,
   ReactNode,
@@ -32,6 +33,7 @@ const translations = {
       s2: "من الحضانة إلى الكلية",
       s3: "التسجيل مجاني",
       matched: "اتربطوا الأسبوع ده",
+      imageAlt: "أطفال في فصل دراسي",
     },
     how: {
       title: "كيف تعمل الخدمة",
@@ -98,6 +100,8 @@ const translations = {
         "طلبك اتنشر وبنراجعه دلوقتي. لو محتاجين أي تفاصيل هنتواصل معاك.",
       error: "حدثت مشكلة أثناء الإرسال. حاول مرة أخرى، أو تواصل معنا عبر واتساب.",
       required: "هذا الحقل مطلوب",
+      help: "تحتاج مساعدة؟",
+      whatsapp: "واتساب",
     },
     teacher: {
       s1t: "يلا نبدأ! اسمك إيه؟",
@@ -148,6 +152,23 @@ const translations = {
       termsLabel: "الشروط",
       rights: "جميع الحقوق محفوظة.",
     },
+    jobs: {
+      stripCount: (n: number) => `${arabicJobCount(n, "available")} الآن`,
+      stripTitle: "أحدث الوظائف المتاحة",
+      stripDesc: "الوظائف دي جاية من مدارس بتدوّر على مدرسين دلوقتي. سجّل ملفك وهنوصلك بأول وظيفة تناسبك.",
+      stripCta: "شوف كل الوظائف",
+      latestTitle: "وظائف مفتوحة الآن",
+      latestDesc: "آخر الوظائف اللي المؤسسات نشرتها. شوفها كلها في صفحة الوظائف.",
+      latestCta: "تصفّح جميع الوظائف",
+    },
+    proofStrip: ["مجاني للمدرسين", "الرسوم على المدرسة بعد التعيين", "ضمان استبدال شهر"],
+    faqPageTitle: "أسئلة شائعة",
+    notFound: {
+      title: "الصفحة اللي بحثت عنها غير موجودة",
+      desc: "ربما تم تغيير الرابط أو حذف الصفحة. يمكنك العودة إلى الصفحة الرئيسية أو تصفّح الوظائف المفتوحة.",
+      home: "الصفحة الرئيسية",
+      jobs: "تصفّح الوظائف المفتوحة",
+    },
     stages: ["حضانة", "ابتدائي", "إعدادي", "ثانوي", "كلية"],
     availability: ["فورًا", "خلال شهر", "خلال ثلاثة أشهر"],
   },
@@ -172,9 +193,10 @@ const translations = {
       s2: "Every teacher verified",
       s3: "Nursery to college",
       matched: "Matched this week",
+      imageAlt: "Children in a classroom",
     },
     how: {
-      title: "Simple by design",
+      title: "How it works",
       subtitle: "Two steps. No accounts, no sign-up fees.",
       steps: [
         {
@@ -240,6 +262,8 @@ const translations = {
       error:
         "Something went wrong. Please try again or contact us on WhatsApp.",
       required: "Please fill in this field",
+      help: "Need help?",
+      whatsapp: "WhatsApp",
     },
     teacher: {
       s1t: "Let's start! What's your name?",
@@ -250,7 +274,7 @@ const translations = {
       stage: "Education stage",
       s3t: "Where are you based?",
       city: "Governorate",
-      district: "City",
+      district: "Area",
       yearsExperience: "Years of experience",
       availability: "When can you start?",
       s4t: "What are you looking for? (optional)",
@@ -267,7 +291,7 @@ const translations = {
       institutionNameInd: "Parent's full name",
       schoolType: "Institution type (Private School / College / Nursery)",
       city: "Governorate",
-      district: "City",
+      district: "Area",
       contactPerson: "Contact person",
       phone: "Phone (WhatsApp if possible)",
       email: "Email",
@@ -289,6 +313,23 @@ const translations = {
       privacyLabel: "Privacy Policy",
       termsLabel: "Terms",
       rights: "All rights reserved.",
+    },
+    jobs: {
+      stripCount: (n: number) => `${formatNumber(n)} jobs available now`,
+      stripTitle: "Latest open jobs",
+      stripDesc: "These jobs come from schools hiring now. Register your profile and we’ll connect you to the first role that fits.",
+      stripCta: "See all jobs",
+      latestTitle: "Open jobs now",
+      latestDesc: "The latest jobs published by institutions. See all of them on the jobs page.",
+      latestCta: "See all jobs",
+    },
+    proofStrip: ["Free for teachers", "Fees charged to the school after placement", "One-month replacement guarantee"],
+    faqPageTitle: "Frequently asked questions",
+    notFound: {
+      title: "The page you're looking for doesn't exist",
+      desc: "The link may have changed or the page may have been removed. You can go back to the home page or browse open jobs.",
+      home: "Home",
+      jobs: "Browse open jobs",
     },
     stages: ["Nursery", "Primary", "Prep", "Secondary", "College"],
     availability: ["Immediately", "Within 1 month", "Within 3 months"],
