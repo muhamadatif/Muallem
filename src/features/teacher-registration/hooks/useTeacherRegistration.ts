@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,7 +10,7 @@ import { createTeacher } from "../services/teacher.service";
 
 const STORAGE_KEY = "muallem-teacher-wizard";
 
-type Persisted = { step: number; done: boolean; values: Partial<TeacherFormValues> };
+type Persisted = { step: number; done: boolean; doneVacancyId?: string; values: Partial<TeacherFormValues> };
 
 const loadPersisted = (): Persisted | null => {
   if (typeof window === "undefined") return null;
@@ -33,8 +33,12 @@ export const useTeacherRegistration = () => {
   const [persisted] = useState<Persisted | null>(() => loadPersisted());
   const [step, setStep] = useState(() => Math.min(Math.max(0, persisted?.step ?? 0), TEACHER_STEP_KEYS.length - 1));
   const [done, setDone] = useState(() => persisted?.done ?? false);
+  const [doneVacancyId, setDoneVacancyId] = useState(() => persisted?.doneVacancyId ?? "");
   const searchParams = useSearchParams();
-  const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy") ?? persisted?.values?.vacancyId ?? "";
+  const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy") ?? "";
+  // A completed registration only counts as an application for the vacancy it was submitted with.
+  const appliedToCurrentVacancy = !vacancyId || !!doneVacancyId && doneVacancyId === vacancyId;
+  const isDone = done && appliedToCurrentVacancy;
 
   const defaultValues: Partial<TeacherFormValues> = {
     fullName: "",
@@ -51,7 +55,7 @@ export const useTeacherRegistration = () => {
     notes: "",
     cvUrl: "",
     ...(persisted?.values ?? {}),
-    vacancyId: vacancyId || persisted?.values?.vacancyId || "",
+    vacancyId,
   };
 
   const form = useForm<TeacherFormValues>({
@@ -62,29 +66,48 @@ export const useTeacherRegistration = () => {
 
   const mutation = useMutation({
     mutationFn: createTeacher,
-    onSuccess: () => setDone(true),
+    onSuccess: () => {
+      setDone(true);
+      setDoneVacancyId(vacancyId);
+    },
   });
 
   // Persist step, done and form values on every change.
   useEffect(() => {
     const subscription = form.watch((values) => {
       try {
-        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, done, values }));
+        window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, done, doneVacancyId, values }));
       } catch {
         // ignore
       }
     });
     return () => subscription.unsubscribe();
-  }, [form, step, done]);
+  }, [form, step, done, doneVacancyId]);
 
   // Persist step/done changes even if form values unchanged.
   useEffect(() => {
     try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, done, values: form.getValues() }));
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step, done, doneVacancyId, values: form.getValues() }));
     } catch {
       // ignore
     }
-  }, [step, done, form]);
+  }, [step, done, doneVacancyId, form]);
+
+  // Keep the submitted vacancyId aligned with the URL when it changes (e.g. applying after registration).
+  useEffect(() => {
+    if (form.getValues("vacancyId") !== vacancyId) form.setValue("vacancyId", vacancyId);
+  }, [form, vacancyId]);
+
+  const autoApplyRef = useRef<string | null>(null);
+  // Teacher already registered in this session, now applying to a vacancy: submit the application
+  // with their saved profile so a Match row is created without re-showing the full wizard.
+  useEffect(() => {
+    if (!done || appliedToCurrentVacancy || !vacancyId) return;
+    if (autoApplyRef.current === vacancyId || mutation.isPending || mutation.isError) return;
+    autoApplyRef.current = vacancyId;
+    mutation.mutate({ ...form.getValues(), vacancyId });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, appliedToCurrentVacancy, vacancyId]);
 
   const next = async () => {
     const keys = TEACHER_STEP_KEYS[step];
@@ -112,10 +135,20 @@ export const useTeacherRegistration = () => {
 
   const back = () => setStep((s) => Math.max(0, s - 1));
 
+  const retryApply = useCallback(() => {
+    if (!vacancyId) return;
+    autoApplyRef.current = null;
+    mutation.reset();
+    mutation.mutate({ ...form.getValues(), vacancyId });
+    autoApplyRef.current = vacancyId;
+  }, [form, mutation, vacancyId]);
+
   const reset = useCallback(() => {
     clearPersisted();
     setStep(0);
     setDone(false);
+    setDoneVacancyId("");
+    autoApplyRef.current = null;
     form.reset({
       fullName: "",
       phone: "",
@@ -139,9 +172,11 @@ export const useTeacherRegistration = () => {
     step,
     next,
     back,
-    done,
+    done: isDone,
+    applyingVacancy: done && !appliedToCurrentVacancy && !!vacancyId,
     isSubmitting: mutation.isPending,
     error: mutation.isError,
+    retryApply,
     reset,
   };
 };

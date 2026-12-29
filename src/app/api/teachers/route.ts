@@ -14,7 +14,16 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const { data: b, response } = await parseBody(req, teacherSubmitSchema);
   if (response) return response;
-  const teacher = await prisma.teacher.create({
+
+  // A teacher who registered first and applies later submits the same phone again.
+  // Reuse their existing profile instead of creating a duplicate teacher row.
+  const altPhone = b.phone.startsWith("+20") ? `0${b.phone.slice(3)}` : `+20${b.phone.slice(1)}`;
+  const existing = await prisma.teacher.findFirst({
+    where: { OR: [{ phone: b.phone }, { phone: altPhone }] },
+    orderBy: { createdAt: "asc" },
+  });
+
+  const teacher = existing ?? await prisma.teacher.create({
     data: {
       fullName: b.fullName,
       phone: b.phone,
@@ -32,7 +41,7 @@ export async function POST(req: Request) {
     },
   });
 
-  // Notify the owner about the new teacher signup.
+  // Notify the owner about a new teacher signup.
   let vacancyTitle = "";
   if (b.vacancyId) {
     const vacancy = await prisma.vacancy.findUnique({
@@ -43,11 +52,13 @@ export async function POST(req: Request) {
       vacancyTitle = `${formatSubjects(vacancy.subject, "ar")} — ${vacancy.school.name}`;
     }
   }
-  await sendTeacherSignupEmail(teacher, b.city, vacancyTitle).catch((err) => {
-    console.error("teacher signup email failed", err);
-  });
+  if (!existing) {
+    await sendTeacherSignupEmail(teacher, b.city, vacancyTitle).catch((err) => {
+      console.error("teacher signup email failed", err);
+    });
+  }
 
-  // If the signup came from a vacancy page, record the application.
+  // Record the application both for full wizard signups and for later apply-only submissions.
   if (b.vacancyId) {
     const vacancy = await prisma.vacancy.findUnique({ where: { id: b.vacancyId } });
     if (vacancy) {

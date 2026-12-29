@@ -63,6 +63,9 @@ export default function Footer() {
             <Link href="/terms" className="inline-flex min-h-11 items-center text-sm text-teal-50 transition hover:text-amber-200">
               {t.footer.termsLabel}
             </Link>
+            <Link href="/delete-data" className="inline-flex min-h-11 items-center text-sm text-teal-50 transition hover:text-amber-200">
+              {t.footer.deleteDataLabel}
+            </Link>
           </nav>
         </div>
       </div>

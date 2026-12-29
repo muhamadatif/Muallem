@@ -150,6 +150,7 @@ const translations = {
       legal: "معلومات قانونية",
       privacyLabel: "سياسة الخصوصية",
       termsLabel: "الشروط",
+      deleteDataLabel: "حذف بياناتي",
       rights: "جميع الحقوق محفوظة.",
     },
     jobs: {
@@ -312,6 +313,7 @@ const translations = {
       legal: "Legal",
       privacyLabel: "Privacy Policy",
       termsLabel: "Terms",
+      deleteDataLabel: "Delete my data",
       rights: "All rights reserved.",
     },
     jobs: {

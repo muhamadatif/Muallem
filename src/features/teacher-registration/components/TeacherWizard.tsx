@@ -22,7 +22,7 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
   const w = t.wizard;
   const searchParams = useSearchParams();
   const vacancyId = searchParams.get("job") ?? searchParams.get("vacancy");
-  const { form, step, next, back, done, isSubmitting, error, reset } = useTeacherRegistration();
+  const { form, step, next, back, done, applyingVacancy, isSubmitting, error, retryApply, reset } = useTeacherRegistration();
   const [vacancyTitle, setVacancyTitle] = useState(job?.subject?.ar ?? "");
   const [vacancyArea, setVacancyArea] = useState(job?.district?.ar ?? job?.governorate?.ar ?? "");
 
@@ -32,6 +32,24 @@ export default function TeacherWizard({ job }: { job?: PublicJob | null }) {
       setVacancyArea(job.district?.ar ?? job.governorate?.ar ?? "");
     }
   }, [job]);
+
+  if (applyingVacancy) {
+    return (
+      <div className="glass-card rounded-2xl p-8 text-center" role="status" aria-live="polite">
+        <p className="text-lg font-semibold">
+          {lang === "ar" ? "جارٍ تسجيل تقديمك على الوظيفة…" : "Submitting your application…"}
+        </p>
+        {error && (
+          <div className="mt-3 text-sm text-destructive">
+            <p>{lang === "ar" ? "ما قدرناش نسجّل التقديم. جرّب تاني." : "We couldn't record your application. Please try again."}</p>
+            <button type="button" onClick={retryApply} className="mt-2 min-h-11 rounded-full border border-destructive px-5 font-semibold">
+              {lang === "ar" ? "إعادة المحاولة" : "Try again"}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   if (done) {
     const applied = !!vacancyId && !!vacancyTitle;

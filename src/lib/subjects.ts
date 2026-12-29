@@ -1,3 +1,5 @@
+import { REQUEST_STAGES } from "./stages";
+
 export type Lang = "ar" | "en";
 
 export type SubjectOption = {
@@ -67,7 +69,7 @@ export const SUBJECTS: SubjectOption[] = [
   { key: "pe", ar: "التربية البدنية", en: "Physical Education", aliases: ["تربية بدنية", "التربية الرياضية", "PE"] },
   { key: "swimming", ar: "السباحة", en: "Swimming", aliases: ["سباحة"] },
   { key: "home-economics", ar: "الاقتصاد المنزلي", en: "Home Economics", aliases: ["اقتصاد منزلي"] },
-  { key: "early-childhood", ar: "رياض الأطفال والحضانة", en: "Early Childhood & KG", aliases: ["حضانة", "رياض أطفال", "KG", "Kindergarten", "Preschool"] },
+  { key: "early-childhood", ar: "رياض الأطفال والحضانة", en: "Early Childhood & KG", aliases: ["رياض أطفال", "KG", "Kindergarten", "Preschool"] },
   { key: "primary-literacy", ar: "القراءة والكتابة", en: "Reading & Writing", aliases: ["قراءة", "كتابة", "محو أمية", "Literacy"] },
   { key: "handwriting", ar: "الخط والجمال", en: "Calligraphy & Handwriting", aliases: ["خط", "خط عربي", "Calligraphy"] },
   { key: "special-education", ar: "التربية الخاصة", en: "Special Education", aliases: ["تربية خاصة", "SEN"] },
@@ -102,10 +104,17 @@ export const SUBJECTS: SubjectOption[] = [
 export const SUBJECT_KEYS = SUBJECTS.map((s) => s.key);
 export const SUBJECT_LABELS_AR = SUBJECTS.map((s) => s.ar);
 
+/** Stage names must never appear in the subject list or its alias lookup. */
+const STAGE_LABEL_KEYS = new Set(
+  REQUEST_STAGES.flatMap((s) => [s.ar, s.en]).map((label) => normalizeText(label)),
+);
+const isStageName = (label: string) => STAGE_LABEL_KEYS.has(normalizeText(label));
+
 const byKey = new Map(SUBJECTS.map((s) => [s.key, s]));
 const byAlias = new Map<string, string>();
 for (const s of SUBJECTS) {
   for (const alias of [s.ar, s.en, ...(s.aliases ?? [])]) {
+    if (isStageName(alias)) continue;
     byAlias.set(normalizeText(alias), s.key);
   }
 }
@@ -132,7 +141,10 @@ export const subjectLabel = (key: string, lang: Lang = "ar"): string => {
 };
 
 export const subjectOptions = (lang: Lang = "ar"): { value: string; label: string }[] =>
-  SUBJECTS.map((s) => ({ value: s.key, label: lang === "ar" ? s.ar : s.en }));
+  SUBJECTS.filter((s) => !isStageName(s.ar) && !isStageName(s.en)).map((s) => ({
+    value: s.key,
+    label: lang === "ar" ? s.ar : s.en,
+  }));
 
 /** Resolve a free-text legacy value (single or list) to canonical subject keys. */
 export const normalizeSubjectText = (raw: string): string[] => {
