@@ -13,6 +13,7 @@ const fadeUp = {
 
 export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number }) {
   const { t, lang } = useLang();
+  const ar = lang === "ar";
   const showMatches = weeklyTeachers >= WEEKLY_MATCH_THRESHOLD;
 
   return (
@@ -30,80 +31,29 @@ export default function HeroSection({ weeklyTeachers }: { weeklyTeachers: number
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
         className="absolute -z-10 bottom-10 start-10 h-80 w-80 rounded-full bg-accent/15 blur-2xl will-change-transform"
       />
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:py-24 lg:grid-cols-2">
-        <motion.div initial="hidden" animate="show" variants={fadeUp}>
-          <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            {t.hero.badge}
-          </span>
-          <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">
-            {t.hero.title}
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-            {t.hero.subtitle}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/schools"
-              className="rounded-full bg-primary-dark px-6 py-3 font-semibold text-white shadow-lg shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.97]"
-            >
-              {t.hero.cta1}
-            </Link>
-            <Link
-              href="/teachers"
-              className="rounded-full border border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary/5"
-            >
-              {t.hero.cta2}
-            </Link>
-            <Link
-              href="/jobs"
-              className="rounded-full px-6 py-3 font-semibold text-primary-dark transition hover:bg-primary/5"
-            >
-              {lang === "ar" ? "تصفّح الوظائف المفتوحة" : "Browse open jobs"}
-            </Link>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-6 text-sm text-muted-foreground">
-            <span>✓ {t.hero.s1}</span>
-            <span>✓ {t.hero.s2}</span>
-            <span>✓ {t.hero.s3}</span>
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative"
-        >
-          <motion.div
-            aria-hidden="true"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-            className="absolute -inset-6 rounded-[2.5rem] border-2 border-dashed border-primary/20"
-          />
-          <motion.div
-            initial={{ clipPath: "inset(0 100% 0 0 round 24px)" }}
-            animate={{ clipPath: "inset(0 0% 0 0 round 24px)" }}
-            transition={{ duration: 1.1, ease: "easeOut", delay: 0.3 }}
-            className="relative overflow-hidden rounded-3xl shadow-2xl shadow-primary/15"
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold leading-tight sm:text-5xl">{t.hero.title}</h1>
+          <p className="mt-4 text-lg text-muted-foreground">{t.hero.subtitle}</p>
+        </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <Link
+            href="/schools"
+            className="group rounded-3xl border border-primary/20 bg-primary/5 p-8 text-center transition hover:-translate-y-1 hover:shadow-xl"
           >
-            <motion.img
-              initial={{ scale: 1.15 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2.4, ease: "easeOut" }}
-              src="/images/school-2.webp"
-              alt={t.hero.imageAlt}
-              className="h-[480px] w-full object-cover"
-              loading="eager"
-            />
-          </motion.div>
-          {showMatches && (
-            <div className="absolute -bottom-4 -left-4 rounded-2xl bg-white p-4 shadow-lg">
-              <p className="text-xs text-muted-foreground">{t.hero.matched}</p>
-              <p className="text-2xl font-bold text-primary">
-                <CountUp to={weeklyTeachers} /> {lang === "ar" ? "معلماً" : "teachers"}
-              </p>
-            </div>
-          )}
-        </motion.div>
+            <div className="text-4xl">🏫</div>
+            <h2 className="mt-4 text-2xl font-bold text-primary-dark">{ar ? "أنا مدرسة" : "I'm a school"}</h2>
+            <p className="mt-2 text-muted-foreground">{ar ? "أبحث عن مدرسين" : "Looking for teachers"}</p>
+          </Link>
+          <Link
+            href="/teachers"
+            className="group rounded-3xl border border-accent/20 bg-accent/5 p-8 text-center transition hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="text-4xl">👩‍🏫</div>
+            <h2 className="mt-4 text-2xl font-bold text-primary-dark">{ar ? "أنا مدرس" : "I'm a teacher"}</h2>
+            <p className="mt-2 text-muted-foreground">{ar ? "أبحث عن وظيفة" : "Looking for a job"}</p>
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -41,27 +41,12 @@ export async function POST(req: Request) {
     },
   });
 
-  // Notify the owner about a new teacher signup.
-  let vacancyTitle = "";
-  if (b.vacancyId) {
-    const vacancy = await prisma.vacancy.findUnique({
-      where: { id: b.vacancyId },
-      include: { school: true },
-    });
-    if (vacancy) {
-      vacancyTitle = `${formatSubjects(vacancy.subject, "ar")} — ${vacancy.school.name}`;
-    }
-  }
-  if (!existing) {
-    await sendTeacherSignupEmail(teacher, b.city, vacancyTitle).catch((err) => {
-      console.error("teacher signup email failed", err);
-    });
-  }
-
   // Record the application both for full wizard signups and for later apply-only submissions.
+  let appliedVacancyId: string | null = null;
   if (b.vacancyId) {
     const vacancy = await prisma.vacancy.findUnique({ where: { id: b.vacancyId } });
     if (vacancy) {
+      appliedVacancyId = b.vacancyId;
       await prisma.match.upsert({
         where: { teacherId_vacancyId: { teacherId: teacher.id, vacancyId: b.vacancyId } },
         create: { teacherId: teacher.id, vacancyId: b.vacancyId, status: "Applied", score: 0 },
@@ -70,13 +55,24 @@ export async function POST(req: Request) {
     }
   }
 
+  // Email notification (fail silently). One email per event.
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://getmuallem.com";
+  if (appliedVacancyId) {
+    await sendTeacherApplicationEmail(teacher, siteUrl, appliedVacancyId).catch((err) => {
+      console.error("teacher application email failed", err);
+    });
+  } else if (!existing) {
+    await sendTeacherSignupEmail(teacher, b.city).catch((err) => {
+      console.error("teacher signup email failed", err);
+    });
+  }
+
   return NextResponse.json(teacher);
 }
 
 async function sendTeacherSignupEmail(
   teacher: { fullName: string; phone: string; subjects: string; educationStage: string },
   governorate: string,
-  vacancyTitle: string,
 ) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
@@ -90,7 +86,6 @@ async function sendTeacherSignupEmail(
     `المرحلة: ${teacher.educationStage}`,
     `المحافظة: ${governorate}`,
   ];
-  if (vacancyTitle) lines.push(`الوظيفة: ${vacancyTitle}`);
   const text = lines.join("\\n");
 
   const res = await fetch("https://api.resend.com/emails", {
@@ -103,6 +98,41 @@ async function sendTeacherSignupEmail(
       from,
       to: [to],
       subject: `تسجيل مدرس جديد: ${teacher.fullName}`,
+      text,
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Resend ${res.status}: ${body}`);
+  }
+}
+
+async function sendTeacherApplicationEmail(
+  teacher: { fullName: string; phone: string; subjects: string; educationStage: string },
+  siteUrl: string,
+  vacancyId: string,
+) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+  const from = process.env.RESEND_FROM || "Muallem <onboarding@resend.dev>";
+  const to = process.env.NOTIFY_EMAIL || "muallem.co@gmail.com";
+  const subjectList = formatSubjects(teacher.subjects, "ar");
+  const lines = [
+    `اسم المدرس: ${teacher.fullName}`,
+    `رقم التليفون: ${teacher.phone}`,
+    `المادة: ${subjectList}`,
+    `المرحلة: ${teacher.educationStage}`,
+    `رابط الوظيفة: ${siteUrl}/jobs/${vacancyId}`,
+  ];
+  const text = lines.join("\\n");
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject: `تقديم مدرس على وظيفة: ${teacher.fullName}`,
       text,
     }),
   });

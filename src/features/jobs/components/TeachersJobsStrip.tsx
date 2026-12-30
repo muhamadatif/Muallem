@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Select from "@/components/ui/Select";
@@ -9,9 +9,10 @@ import { getCityOptions, getGovernorateOptions } from "@/lib/governorates";
 import type { PublicJob } from "../server/jobs.queries";
 import JobCard from "./JobCard";
 
-type Props = { jobs: PublicJob[] };
+type Props = { jobs?: PublicJob[] };
 
 export default function TeachersJobsStrip({ jobs }: Props) {
+  const [fetchedJobs, setFetchedJobs] = useState<PublicJob[]>(jobs ?? []);
   const { t, lang } = useLang();
   const ar = lang === "ar";
   const j = t.jobs;
@@ -24,12 +25,20 @@ export default function TeachersJobsStrip({ jobs }: Props) {
   const govLabel = govs.find((o) => o.value === governorate)?.label ?? "";
   const cityLabel = cities.find((o) => o.value === city)?.label ?? "";
 
+  useEffect(() => {
+    if (!governorate) { setFetchedJobs([]); return; }
+    const params = new URLSearchParams({ governorate });
+    if (city) params.set("city", city);
+    fetch(`/api/jobs?${params.toString()}`)
+      .then((r) => r.json())
+      .then((data) => { if (Array.isArray(data)) setFetchedJobs(data); })
+      .catch(() => setFetchedJobs([]));
+  }, [governorate, city]);
+
   const localJobs = useMemo(() => {
     if (!governorate) return [];
-    return jobs
-      .filter((job) => job.governorate.ar === governorate && (!city || job.district?.ar === city))
-      .slice(0, 12);
-  }, [jobs, governorate, city]);
+    return fetchedJobs.slice(0, 12);
+  }, [fetchedJobs, governorate]);
 
   return (
     <section className="border-b border-border/60 bg-background px-4 py-10">

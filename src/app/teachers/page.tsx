@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ApplyNotice from "@/features/jobs/components/ApplyNotice";
 import TeachersJobsStrip from "@/features/jobs/components/TeachersJobsStrip";
 import BeTeacherSection from "@/features/landing/components/sections/BeTeacherSection";
-import { getPublicJob, listAllPublicJobs } from "@/features/jobs/server/jobs.queries";
+import { getPublicJob } from "@/features/jobs/server/jobs.queries";
 
 const TITLE = "سجّل كمدرّس مجانًا وقدّم على وظائف التدريس | مُعلِّم";
 const DESCRIPTION = "سجّل ملفك كمدرّس مجانًا وقدّم على وظائف التدريس في المدارس والكليّات والحضانات التي تناسب مادتك ومرحلتك. لا رسوم على المدرّسين.";
@@ -22,12 +22,12 @@ export default async function TeachersPage({ searchParams }: { searchParams: Sea
   const rawJob = Array.isArray(sp.job) ? sp.job[0] : sp.job;
   const rawVacancy = Array.isArray(sp.vacancy) ? sp.vacancy[0] : sp.vacancy;
   const jobId = rawJob && /^[a-z0-9]{8,40}$/i.test(rawJob) ? rawJob : rawVacancy && /^[a-z0-9]{8,40}$/i.test(rawVacancy) ? rawVacancy : null;
-  const [job, openJobs] = await Promise.all([jobId ? getPublicJob(jobId) : Promise.resolve(null), listAllPublicJobs()]);
+  const job = jobId ? await getPublicJob(jobId) : null;
 
   return (
     <>
       {jobId && <ApplyNotice vacancyId={jobId} job={job} />}
-      <TeachersJobsStrip jobs={openJobs} />
+      <TeachersJobsStrip />
       <BeTeacherSection job={job} />
     </>
   );

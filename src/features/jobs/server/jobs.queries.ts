@@ -26,7 +26,7 @@ export type PublicJob = {
   postedAt: string;
 };
 
-export type JobFilters = { subject?: string; stage?: string; governorate?: string; page?: number };
+export type JobFilters = { subject?: string; stage?: string; governorate?: string; district?: string; page?: number };
 
 const JOB_SELECT = {
   id: true,
@@ -82,6 +82,7 @@ const matchesFilters = (row: JobRow, filters: JobFilters) => {
     if (!covers) return false;
   }
   if (filters.governorate && localizePlace(row.school.city)?.ar !== filters.governorate) return false;
+  if (filters.district && localizePlace(row.school.district)?.ar !== filters.district) return false;
   return true;
 };
 
